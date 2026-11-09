@@ -229,6 +229,10 @@ section{
   cursor:pointer;
 }
 
+.product-cta .btn{
+  margin-top:20px;
+}
+
 .product img{
   width:100%;
   border-radius:15px;
