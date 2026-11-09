@@ -1,6 +1,6 @@
 // ============================================================
 //  DASHBOARD.JS - Datos reales desde Firestore
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 
 import { db } from "../../firebase/firebase-config.js";

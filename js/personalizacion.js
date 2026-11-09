@@ -1,6 +1,6 @@
 // ============================================================
 //  PERSONALIZACION.JS - Imagen y descripción del pedido
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Un producto marcado como "personalizable" (desde el panel) deja

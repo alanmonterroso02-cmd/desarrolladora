@@ -1,6 +1,6 @@
 // ============================================================
 //  PRODUCTOS.JS (admin) - Alta, edición y baja de productos
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 
 import { db } from "../../firebase/firebase-config.js";

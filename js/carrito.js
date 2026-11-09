@@ -1,6 +1,6 @@
 // ============================================================
 //  CARRITO.JS - Lógica del carrito
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  El carrito se guarda en el propio celular (localStorage), así

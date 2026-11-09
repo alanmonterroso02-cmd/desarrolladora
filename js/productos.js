@@ -1,6 +1,6 @@
 // ------------------------------------------------------------
 //  PRODUCTOS.JS - Acceso a productos (caché + Firestore)
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Centraliza la lectura de productos para que el catálogo, el

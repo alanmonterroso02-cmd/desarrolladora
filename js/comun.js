@@ -1,6 +1,6 @@
 // ============================================================
 //  COMUN.JS - Utilidades compartidas
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Funciones ligeras que usan todas las páginas de la tienda:

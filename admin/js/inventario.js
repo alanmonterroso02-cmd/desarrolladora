@@ -1,6 +1,6 @@
 // ============================================================
 //  INVENTARIO.JS - Control de inventario
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 
 import { db } from "../../firebase/firebase-config.js";

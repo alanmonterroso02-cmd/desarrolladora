@@ -1,6 +1,6 @@
 // ============================================================
 //  FIREBASE - CONFIGURACIÓN
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  ⚠️ IMPORTANTE: reemplaza los valores de abajo con los de TU

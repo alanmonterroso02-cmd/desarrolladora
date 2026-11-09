@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /tienda/
 
-Sitemap: https://asociacion-monterroso.pages.dev/sitemap.xml
+Sitemap: [PENDIENTE: dominio nuevo]/sitemap.xml

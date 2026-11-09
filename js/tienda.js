@@ -1,6 +1,6 @@
 // ============================================================
 //  TIENDA.JS - Catálogo de productos
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Optimizado para conexiones lentas:

@@ -1,6 +1,6 @@
 // ============================================================
 //  DEMO-CATALOGO.JS - Catálogo de ejemplo (negocio ficticio)
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Sirve para mostrar a los clientes cómo se vería su catálogo:
@@ -260,7 +260,7 @@ function enviarPedido() {
   }, 0);
 
   const texto =
-    "¡Hola!" + (nombre ? " Soy " + nombre + "." : "") + "\n" +
+    "¡Hola Taller Nodo!" + (nombre ? " Soy " + nombre + "." : "") + "\n" +
     "Quiero hacer este pedido:\n\n" +
     lineas.join("\n") + "\n\n" +
     "Total: " + quetzales(total) + "\n\n" +

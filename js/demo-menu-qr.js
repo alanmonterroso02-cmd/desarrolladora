@@ -1,6 +1,6 @@
 // ============================================================
 //  DEMO-MENU-QR.JS - Menú digital con código QR (demostración)
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Para un menú real, el dueño solo cambia la lista MENU:
@@ -149,7 +149,7 @@
   //  Botón de WhatsApp
   // ----------------------------------------------------------
 
-  const msg = "Hola, vi la demo del menú QR y quiero uno para mi negocio.";
+  const msg = "Hola Taller Nodo, vi la demo del menú QR y quiero uno para mi negocio.";
   document.getElementById("wa").href =
     "https://wa.me/50248975506?text=" + encodeURIComponent(msg);
 

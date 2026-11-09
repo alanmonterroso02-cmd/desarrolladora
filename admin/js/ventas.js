@@ -1,6 +1,6 @@
 // ============================================================
 //  VENTAS.JS - Gestión de pedidos / ventas
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Estados de un pedido:

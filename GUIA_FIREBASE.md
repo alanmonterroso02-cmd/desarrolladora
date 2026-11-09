@@ -1,6 +1,6 @@
 # Guía: crear tu Firebase para la tienda
 
-La tienda de la **Asociación Tecnológica Monterroso** usa **Firebase**
+La tienda de la **Taller Nodo** usa **Firebase**
 (gratis en el plan "Spark") para guardar productos, clientes y pedidos.
 
 > ✅ **Este proyecto ya está conectado** al proyecto de Firebase
@@ -16,14 +16,14 @@ Tiempo estimado: **10–15 minutos**.
 
 1. Entra a <https://console.firebase.google.com/> con tu cuenta de Google.
 2. Clic en **"Agregar proyecto"**.
-3. Ponle un nombre, por ejemplo `monterroso-tienda`.
+3. Ponle un nombre, por ejemplo `taller-nodo-tienda`.
 4. Puedes desactivar Google Analytics (no es necesario).
 5. Espera a que se cree y entra al proyecto.
 
 ## 2. Registrar la app web
 
 1. En la pantalla principal, clic en el ícono **`</>`** (Web).
-2. Ponle un apodo, por ejemplo `monterroso-web`.
+2. Ponle un apodo, por ejemplo `taller-nodo-web`.
 3. Firebase te mostrará un bloque `firebaseConfig = { ... }`.
 4. Copia esos valores y pégalos en **`firebase/firebase-config.js`**
    (si creas un proyecto nuevo, reemplaza los valores actuales):
@@ -31,9 +31,9 @@ Tiempo estimado: **10–15 minutos**.
 ```js
 const firebaseConfig = {
   apiKey: "AIza...",
-  authDomain: "monterroso-tienda.firebaseapp.com",
-  projectId: "monterroso-tienda",
-  storageBucket: "monterroso-tienda.firebasestorage.app",
+  authDomain: "taller-nodo-tienda.firebaseapp.com",
+  projectId: "taller-nodo-tienda",
+  storageBucket: "taller-nodo-tienda.firebasestorage.app",
   messagingSenderId: "1234567890",
   appId: "1:1234567890:web:abcdef123456"
 };

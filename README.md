@@ -1,8 +1,13 @@
-# Asociación Tecnológica Monterroso
+# Taller Nodo
 
-Sitio web de la Asociación Tecnológica Monterroso: servicios de
-desarrollo web, automatización, videovigilancia, inteligencia
-artificial, robótica y proyectos a medida.
+Sitio web de **Taller Nodo**: catálogo con pedidos por WhatsApp, citas y
+reservas, inventario y ventas, menú QR, páginas web y automatización con
+ESP32. La inteligencia artificial, la robótica y la videovigilancia se
+cotizan como proyectos especiales.
+
+El proyecto lo lleva **Alan Monterroso**, desarrollador individual en
+Guatemala. Taller Nodo es la marca con la que, con el tiempo, se quiere
+construir una red de especialistas aliados; hoy esa red todavía no existe.
 
 Incluye una **tienda de productos personalizados** con carrito y panel
 de administración, construida con **HTML + CSS + JavaScript puro**
@@ -17,7 +22,7 @@ index.html                     → Página principal del sitio
 style.css                      → Estilos generales (tema oscuro/azul)
 
 pages/
-  nosotros.html                → Misión, visión, objetivos y reclutamiento
+  nosotros.html                → Quién está detrás y qué es el proyecto
   tienda.html                  → Catálogo de productos personalizados
   servicios/                   → webs, automatizacion, videovigilancia, ia, proyectos
   productos/                   → robot, asistenciaqr (con imágenes)
@@ -186,9 +191,10 @@ de Cloudflare sí permite uso comercial (Vercel Hobby es solo personal).
 
 ### Estado actual
 
-- **Sitio publicado:** <https://asociacion-monterroso.pages.dev>
-- **Proyecto en Cloudflare:** `asociacion-monterroso`
-- **Cuenta:** asociacionmonterrosogt@gmail.com
+- **Sitio publicado:** [PENDIENTE: dominio nuevo]
+- **Proyecto en Cloudflare:** `[PENDIENTE: proyecto en Cloudflare]`
+- **Cuenta:** asociacionmonterrosogt@gmail.com (pendiente de cambiar a un
+  correo con el dominio nuevo)
 - **Rama de producción:** `main`
 
 La primera publicación ya se hizo desde esta computadora con Wrangler.
@@ -213,7 +219,7 @@ El proyecto ya está creado, así que para publicar cambios basta con:
 
 ```bash
 npx wrangler login
-npx wrangler pages deploy . --project-name=asociacion-monterroso --branch=main
+npx wrangler pages deploy . --project-name=[PENDIENTE: proyecto en Cloudflare] --branch=main
 ```
 
 Nota: en la primera creación del proyecto hubo que usar `--force`, porque
@@ -223,7 +229,7 @@ normalmente **no** se usa `--force`.
 ### Importante después de migrar
 
 1. **Firebase Authentication → Settings → Authorized domains:** agrega el
-   dominio nuevo (`asociacion-monterroso.pages.dev` y, si usas dominio
+   dominio nuevo (`[PENDIENTE: dominio nuevo]` y, si usas dominio
    propio, ese también). Sin esto, el login con Google falla con
    `auth/unauthorized-domain`.
 2. **Reglas de Firestore:** antes de vender de verdad, aplica las reglas

@@ -1,6 +1,6 @@
 // ============================================================
 //  SESION.JS - Control de sesión del panel administrador
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Todas las páginas del panel nacen "bloqueadas": el HTML trae

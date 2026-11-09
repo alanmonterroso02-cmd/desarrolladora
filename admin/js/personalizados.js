@@ -1,6 +1,6 @@
 // ============================================================
 //  PERSONALIZADOS.JS (admin) - Ver lo que pidió el cliente
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Los pedidos pueden traer productos personalizables con una

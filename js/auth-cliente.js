@@ -1,6 +1,6 @@
 // ============================================================
 //  AUTH-CLIENTE.JS - Inicio de sesión con Google
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Se usa en el checkout: el cliente DEBE iniciar sesión con

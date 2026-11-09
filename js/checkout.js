@@ -1,6 +1,6 @@
 // ============================================================
 //  CHECKOUT.JS - Finalizar pedido
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 
 import { db, firebaseConfigurado } from "../firebase/firebase-config.js";
@@ -402,7 +402,7 @@ formulario.addEventListener("submit", async (e) => {
     }).join("\n");
 
     const mensajeWA =
-      "Hola, acabo de hacer un pedido en la tienda:\n" +
+      "Hola Taller Nodo, acabo de hacer un pedido en la tienda:\n" +
       `Nombre: ${nombre}\n` +
       `Tel: ${telefono}\n` +
       `Dirección: ${direccion}\n` +

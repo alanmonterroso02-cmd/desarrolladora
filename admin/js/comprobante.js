@@ -1,6 +1,6 @@
 // ============================================================
 //  COMPROBANTE.JS - Comprobante de compra en PDF
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Arma el PDF con jsPDF. La librería se descarga SOLO cuando se
@@ -21,7 +21,9 @@ import { precio } from "../../js/comun.js";
 import { listaPiezas, piezaConDatos } from "../../js/personalizacion.js";
 
 const NEGOCIO = {
-  nombre: "Asociación Tecnológica Monterroso",
+  nombre: "Taller Nodo",
+  // [PENDIENTE: correo nuevo con dominio nuevo]
+  // Se mantiene el correo actual para no dejar el comprobante sin contacto.
   contacto: "WhatsApp: +502 4897-5506   ·   asociacionmonterrosogt@gmail.com   ·   Guatemala"
 };
 

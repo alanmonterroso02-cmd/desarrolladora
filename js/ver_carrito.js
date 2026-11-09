@@ -1,6 +1,6 @@
 // ============================================================
 //  VER_CARRITO.JS - Página "Mi carrito"
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 
 import { obtenerCarrito, sumar, restar, eliminar } from "./carrito.js";
@@ -129,7 +129,7 @@ function textoPedidoWhatsApp() {
     if (p) total += (Number(p.precio) || 0) * item.cantidad;
   });
 
-  return "¡Hola!" + (nombre ? " Soy " + nombre + "." : "") + "\n" +
+  return "¡Hola Taller Nodo!" + (nombre ? " Soy " + nombre + "." : "") + "\n" +
     "Quiero hacer este pedido:\n\n" +
     lineas.join("\n") +
     "\n\nTotal: " + precio(total);

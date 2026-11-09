@@ -1,6 +1,6 @@
 // ============================================================
 //  FIREBASE - AUTENTICACIÓN (LOGIN)
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Este archivo carga el SDK de Auth (~50 KB) y se importa

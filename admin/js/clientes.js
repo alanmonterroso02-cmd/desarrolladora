@@ -1,6 +1,6 @@
 // ============================================================
 //  CLIENTES.JS - Control por cliente
-//  Asociación Tecnológica Monterroso
+//  Taller Nodo
 // ============================================================
 //
 //  Junta las dos colecciones del negocio:
