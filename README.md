@@ -148,6 +148,9 @@ pages/servicios/
   menu-qr.html                  → Menú digital con QR
 pages/demo-catalogo.html        → Catálogo de ejemplo (negocio ficticio)
 js/demo-catalogo.js             → Productos y lógica de la demo
+pages/demo-citas.html           → Citas y reservas de ejemplo (negocio ficticio)
+js/demo-citas.js                → Disponibilidad, reserva y agenda de la demo
+css/demo-citas.css              → Estilos propios de la demo de citas
 pages/productos/marcador-cancha.html
                                 → Marcador y temporizador inalámbrico
 ```

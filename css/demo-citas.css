@@ -1,0 +1,797 @@
+/* ============================================================
+   DEMO-CITAS.CSS - Sistema de citas y reservas (demostración)
+   Taller Nodo
+   Tema oscuro + azul #00bfff, igual que el resto del sitio.
+   ============================================================ */
+
+:root {
+  --azul: #00bfff;
+  --azul-oscuro: #0099cc;
+  --fondo: #0b0f1a;
+  --tarjeta: #111827;
+  --tarjeta-2: #0e1526;
+  --borde: rgba(255, 255, 255, 0.1);
+  --texto-suave: #d5d5d5;
+  --texto-tenue: #a7b0c0;
+  --exito: #3ddc97;
+}
+
+/* ---------- Utilidades ---------- */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Encabezado ---------- */
+
+.demo-cabecera {
+  max-width: 780px;
+  padding-top: 34px;
+}
+
+.demo-etiqueta {
+  margin: 0 0 10px;
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.demo-cabecera h1 {
+  margin-bottom: 12px;
+}
+
+.demo-cabecera p:not(.demo-etiqueta) {
+  max-width: 62ch;
+  color: var(--texto-suave);
+}
+
+/* ---------- Aviso de demo ---------- */
+
+.demo-aviso {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--azul);
+  background: var(--tarjeta);
+  border-radius: 0 10px 10px 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demo-aviso strong {
+  color: #fff;
+}
+
+/* ---------- Distribución ---------- */
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.reserva-panel {
+  min-width: 0;
+}
+
+/* ---------- Pasos ---------- */
+
+.paso {
+  margin-bottom: 18px;
+  padding: 22px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.paso h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.paso-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--fondo);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.paso-nota {
+  margin: 0 0 18px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.grupo-opciones {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Servicios ---------- */
+
+.opciones-servicio {
+  display: grid;
+  gap: 10px;
+}
+
+.opcion {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.opcion input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.opcion-cuerpo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--tarjeta-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.opcion:hover .opcion-cuerpo {
+  border-color: rgba(0, 191, 255, 0.55);
+}
+
+.opcion input:checked + .opcion-cuerpo {
+  border-color: var(--azul);
+  background: rgba(0, 191, 255, 0.09);
+  box-shadow: inset 0 0 0 1px var(--azul);
+}
+
+.opcion input:focus-visible + .opcion-cuerpo {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.opcion-nombre {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.opcion-desc {
+  display: block;
+  margin-top: 3px;
+  color: var(--texto-tenue);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.opcion-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.opcion-meta strong {
+  color: var(--azul);
+  font-size: 16px;
+}
+
+/* ---------- Fechas ---------- */
+
+.subtitulo {
+  margin: 20px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.fechas {
+  display: flex;
+  gap: 8px;
+  padding: 3px 3px 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.chip-fecha {
+  position: relative;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.chip-fecha input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.chip-fecha span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 74px;
+  min-height: 64px;
+  padding: 8px 12px;
+  background: var(--tarjeta-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.chip-fecha:hover span {
+  border-color: rgba(0, 191, 255, 0.55);
+}
+
+.chip-fecha .dia {
+  color: var(--texto-tenue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chip-fecha .num {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chip-fecha .mes {
+  color: var(--texto-tenue);
+  font-size: 11px;
+}
+
+.chip-fecha input:checked + span {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--fondo);
+}
+
+.chip-fecha input:checked + span .dia,
+.chip-fecha input:checked + span .mes {
+  color: rgba(11, 15, 26, 0.75);
+}
+
+.chip-fecha input:focus-visible + span {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Horarios ---------- */
+
+.horas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  gap: 8px;
+  min-height: 46px;
+}
+
+.chip-hora {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip-hora input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.chip-hora span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 7px 10px;
+  background: var(--tarjeta-2);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.chip-hora:hover span {
+  border-color: rgba(0, 191, 255, 0.55);
+}
+
+.chip-hora input:checked + span {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--fondo);
+}
+
+.chip-hora input:focus-visible + span {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.chip-hora input:disabled + span {
+  opacity: 0.42;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.chip-hora input:disabled + span::after {
+  content: "Ocupado";
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.chip-hora input:disabled + span,
+.chip-hora:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.demo-vacio {
+  margin: 0;
+  padding: 14px 0;
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+/* ---------- Datos ---------- */
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.ayuda {
+  margin: 6px 0 0;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 77, 77, 0.12);
+  border-left: 3px solid #ff4d4d;
+  color: #ffb3b3;
+  font-size: 13px;
+}
+
+#btnConfirmar {
+  margin-top: 6px;
+}
+
+#btnConfirmar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.demo-privacidad {
+  margin: 12px 0 0;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- Resumen ---------- */
+
+.resumen {
+  position: sticky;
+  top: 86px;
+  padding: 22px;
+  background: linear-gradient(160deg, #13233a, var(--tarjeta) 55%);
+  border: 1px solid rgba(0, 191, 255, 0.28);
+  border-radius: 16px;
+}
+
+.resumen h2 {
+  margin: 0 0 2px;
+  font-size: 19px;
+}
+
+.resumen-negocio {
+  margin: 0 0 16px;
+  color: var(--texto-tenue);
+  font-size: 13px;
+}
+
+.resumen-lista {
+  margin: 0;
+}
+
+.resumen-lista div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--borde);
+}
+
+.resumen-lista dt {
+  color: var(--texto-tenue);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.resumen-lista dd {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.resumen-lista .resumen-total {
+  align-items: center;
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.resumen-total dd {
+  color: var(--azul);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.resumen-nota {
+  margin: 10px 0 16px;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.resumen-estado {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(0, 191, 255, 0.1);
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Confirmación ---------- */
+
+.confirmacion {
+  padding: 26px;
+  background: linear-gradient(150deg, rgba(61, 220, 151, 0.09), var(--tarjeta) 60%);
+  border: 1px solid rgba(61, 220, 151, 0.45);
+  border-radius: 16px;
+}
+
+.confirmacion h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.confirmacion h2:focus {
+  outline: none;
+}
+
+.confirmacion-intro {
+  margin: 0 0 18px;
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+.confirmacion-lista {
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+.confirmacion-lista div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--borde);
+}
+
+.confirmacion-lista div:last-child {
+  border-bottom: 0;
+}
+
+.confirmacion-lista dt {
+  color: var(--texto-tenue);
+  font-size: 13px;
+}
+
+.confirmacion-lista dd {
+  margin: 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.confirmacion-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.confirmacion-acciones .btn {
+  margin: 0;
+}
+
+/* ---------- Botón con borde ---------- */
+
+.btn-borde {
+  background: transparent;
+  color: var(--azul);
+  box-shadow: inset 0 0 0 1px var(--azul);
+}
+
+.btn-borde:hover {
+  background: rgba(0, 191, 255, 0.12);
+  color: #fff;
+}
+
+/* ---------- Agenda del negocio ---------- */
+
+.agenda {
+  margin: 0 0 36px;
+  padding: 24px;
+  background: var(--tarjeta);
+  border: 1px solid rgba(0, 191, 255, 0.28);
+  border-radius: 16px;
+}
+
+.agenda-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.agenda h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.agenda h2:focus {
+  outline: none;
+}
+
+.agenda-fecha {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.agenda-contador {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 191, 255, 0.12);
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agenda-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.agenda-lista li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.agenda-lista li:last-child {
+  border-bottom: 0;
+}
+
+.agenda-hora {
+  flex: 0 0 auto;
+  min-width: 52px;
+  color: var(--azul);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.agenda-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.agenda-datos strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.agenda-datos small {
+  display: block;
+  margin-top: 2px;
+  color: var(--texto-tenue);
+  font-size: 12px;
+}
+
+.agenda-tag {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto-suave);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.agenda-tag.tuya {
+  background: rgba(61, 220, 151, 0.14);
+  color: var(--exito);
+}
+
+.agenda-vacio {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+.agenda-nota {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--borde);
+  color: var(--texto-tenue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- Llamado final ---------- */
+
+.demo-cta {
+  margin: 0 0 48px;
+  padding: 30px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.demo-cta h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.demo-cta p {
+  max-width: 60ch;
+  margin: 0 0 18px;
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+.demo-cta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demo-cta-acciones .btn {
+  margin: 0;
+}
+
+/* ---------- Pantallas medianas ---------- */
+
+@media (max-width: 860px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumen {
+    position: static;
+  }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 560px) {
+  .barra .contenedor {
+    flex-wrap: wrap;
+  }
+
+  .barra-acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .paso {
+    padding: 18px;
+  }
+
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .opcion-cuerpo {
+    padding: 12px 14px;
+  }
+
+  .opcion-desc {
+    display: none;
+  }
+
+  .confirmacion,
+  .agenda,
+  .demo-cta {
+    padding: 20px;
+  }
+
+  .agenda-lista li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .agenda-tag {
+    margin-left: 66px;
+  }
+
+  .demo-cabecera h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion-cuerpo,
+  .chip-fecha span,
+  .chip-hora span {
+    transition: none;
+  }
+}

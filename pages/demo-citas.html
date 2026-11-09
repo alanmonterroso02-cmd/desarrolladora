@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+
+  <title>Sistema de citas de ejemplo | Taller Nodo</title>
+
+  <meta name="description" content="Demostración interactiva de un sistema de citas y reservas: elegí servicio, fecha, hora y confirmá tu cita.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="Taller Nodo">
+  <meta property="og:title" content="Sistema de citas de ejemplo | Taller Nodo">
+  <meta property="og:description" content="Demostración interactiva de un sistema de citas y reservas: elegí servicio, fecha, hora y confirmá tu cita.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sistema de citas de ejemplo | Taller Nodo">
+  <meta name="twitter:description" content="Demostración interactiva de un sistema de citas y reservas: elegí servicio, fecha, hora y confirmá tu cita.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/demo-citas.css">
+
+</head>
+
+<body>
+
+  <!-- BARRA -->
+  <header class="barra">
+    <div class="contenedor">
+
+      <a href="../index.html" class="barra-marca">
+        Barbería El Roble
+        <small>Reservas de demostración</small>
+      </a>
+
+      <div class="barra-acciones">
+        <a href="../index.html" class="barra-enlace">Volver al sitio</a>
+        <button id="btnNegocio" class="btn btn-chico btn-borde" type="button" aria-pressed="false">
+          Modo negocio
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ENCABEZADO -->
+  <main class="contenedor">
+
+    <div class="pagina-cabecera demo-cabecera">
+      <p class="demo-etiqueta">Demo interactiva</p>
+      <h1>Reservá tu cita en línea</h1>
+      <p>
+        Así tus clientes eligen un servicio, ven solo los horarios libres
+        y confirman sin llamar ni escribir. Probá el flujo completo y después
+        mirá cómo se ve la agenda desde el lado del negocio.
+      </p>
+    </div>
+
+    <p class="demo-aviso">
+      <strong>Negocio ficticio.</strong> Barbería El Roble, sus servicios,
+      precios y horarios son de ejemplo. No se reserva nada real.
+    </p>
+
+    <noscript>
+      <p class="demo-aviso">
+        Esta demo necesita JavaScript para funcionar. Podés escribirnos por
+        WhatsApp si querés conocer el sistema.
+      </p>
+    </noscript>
+
+    <div class="demo-layout">
+
+      <!-- FLUJO DE RESERVA -->
+      <div class="reserva-panel">
+
+        <form id="formReserva" novalidate>
+
+          <!-- PASO 1 -->
+          <section class="paso" aria-labelledby="paso-servicio">
+            <h2 id="paso-servicio"><span class="paso-num" aria-hidden="true">1</span> Elegí el servicio</h2>
+
+            <fieldset class="grupo-opciones">
+              <legend class="sr-only">Servicios disponibles</legend>
+
+              <div class="opciones-servicio">
+
+                <label class="opcion">
+                  <input type="radio" name="servicio" value="corte">
+                  <span class="opcion-cuerpo">
+                    <span>
+                      <span class="opcion-nombre">Corte clásico</span>
+                      <span class="opcion-desc">Máquina, tijera y acabado con navaja.</span>
+                    </span>
+                    <span class="opcion-meta">30 min<strong>Q60</strong></span>
+                  </span>
+                </label>
+
+                <label class="opcion">
+                  <input type="radio" name="servicio" value="combo">
+                  <span class="opcion-cuerpo">
+                    <span>
+                      <span class="opcion-nombre">Corte + barba</span>
+                      <span class="opcion-desc">Corte, perfilado y arreglo de barba.</span>
+                    </span>
+                    <span class="opcion-meta">45 min<strong>Q90</strong></span>
+                  </span>
+                </label>
+
+                <label class="opcion">
+                  <input type="radio" name="servicio" value="barba">
+                  <span class="opcion-cuerpo">
+                    <span>
+                      <span class="opcion-nombre">Arreglo de barba</span>
+                      <span class="opcion-desc">Recorte, perfilado y toalla caliente.</span>
+                    </span>
+                    <span class="opcion-meta">30 min<strong>Q40</strong></span>
+                  </span>
+                </label>
+
+                <label class="opcion">
+                  <input type="radio" name="servicio" value="nino">
+                  <span class="opcion-cuerpo">
+                    <span>
+                      <span class="opcion-nombre">Corte para niño</span>
+                      <span class="opcion-desc">Corte con paciencia y sin apuro.</span>
+                    </span>
+                    <span class="opcion-meta">30 min<strong>Q50</strong></span>
+                  </span>
+                </label>
+
+              </div>
+            </fieldset>
+          </section>
+
+          <!-- PASO 2 -->
+          <section class="paso" aria-labelledby="paso-fecha">
+            <h2 id="paso-fecha"><span class="paso-num" aria-hidden="true">2</span> Elegí fecha y hora</h2>
+
+            <p class="paso-nota" id="notaFecha">
+              Lunes a sábado, de 9:00 a 18:00. Los domingos cerramos.
+            </p>
+
+            <h3 class="subtitulo" id="tituloFechas">Fechas disponibles</h3>
+            <div class="fechas" id="fechas" role="radiogroup" aria-labelledby="tituloFechas"></div>
+
+            <h3 class="subtitulo" id="tituloHoras">Horarios disponibles</h3>
+            <div class="horas" id="horas" role="radiogroup" aria-labelledby="tituloHoras">
+              <p class="demo-vacio">Elegí una fecha para ver los horarios.</p>
+            </div>
+            <p class="sr-only" id="estadoHoras" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- PASO 3 -->
+          <section class="paso" aria-labelledby="paso-datos">
+            <h2 id="paso-datos"><span class="paso-num" aria-hidden="true">3</span> Tus datos</h2>
+
+            <div class="campos-grid">
+
+              <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name"
+                       placeholder="Ej: Ana López" required aria-describedby="errorForm">
+              </div>
+
+              <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" inputmode="tel"
+                       autocomplete="tel" placeholder="Ej: 5555 5555" required
+                       aria-describedby="ayudaTelefono errorForm">
+                <p class="ayuda" id="ayudaTelefono">8 dígitos, sin código de país.</p>
+              </div>
+
+            </div>
+
+            <div class="campo">
+              <label for="nota">Nota para el negocio (opcional)</label>
+              <textarea id="nota" name="nota" rows="3"
+                        placeholder="Ej: prefiero que me avisen por WhatsApp"></textarea>
+            </div>
+
+            <p class="error" id="errorForm" role="alert" hidden></p>
+
+            <button class="btn btn-ancho" type="submit" id="btnConfirmar"
+                    aria-describedby="ayudaConfirmar" disabled>
+              Confirmar cita de demostración
+            </button>
+
+            <p class="ayuda" id="ayudaConfirmar">
+              Elegí servicio, fecha y hora para continuar.
+            </p>
+
+            <p class="demo-privacidad">
+              Demo sin servidor: los datos que escribas no se envían ni se guardan.
+              Al recargar la página, todo vuelve al inicio.
+            </p>
+          </section>
+
+        </form>
+
+        <!-- CONFIRMACIÓN -->
+        <section class="confirmacion" id="confirmacion" aria-labelledby="tituloConfirmacion" hidden>
+          <p class="demo-etiqueta">Reserva de ejemplo</p>
+          <h2 id="tituloConfirmacion" tabindex="-1">Cita confirmada</h2>
+          <p class="confirmacion-intro" id="confirmacionIntro"></p>
+
+          <dl class="confirmacion-lista">
+            <div>
+              <dt>Código</dt>
+              <dd id="confirmacionCodigo"></dd>
+            </div>
+            <div>
+              <dt>Servicio</dt>
+              <dd id="confirmacionServicio"></dd>
+            </div>
+            <div>
+              <dt>Fecha y hora</dt>
+              <dd id="confirmacionFecha"></dd>
+            </div>
+            <div>
+              <dt>Precio</dt>
+              <dd id="confirmacionPrecio"></dd>
+            </div>
+          </dl>
+
+          <p class="demo-privacidad">
+            Esta es una demostración: no se envió ningún mensaje ni se reservó
+            un horario real.
+          </p>
+
+          <div class="confirmacion-acciones">
+            <button type="button" class="btn" id="btnVerAgenda">Ver esta cita en modo negocio</button>
+            <button type="button" class="btn btn-borde" id="btnOtra">Agendar otra cita</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RESUMEN -->
+      <aside class="resumen" aria-labelledby="tituloResumen">
+
+        <h2 id="tituloResumen">Tu reserva</h2>
+        <p class="resumen-negocio">Barbería El Roble</p>
+
+        <dl class="resumen-lista">
+          <div>
+            <dt>Servicio</dt>
+            <dd id="resumenServicio">Elegí un servicio</dd>
+          </div>
+          <div>
+            <dt>Fecha</dt>
+            <dd id="resumenFecha">Elegí una fecha</dd>
+          </div>
+          <div>
+            <dt>Hora</dt>
+            <dd id="resumenHora">Elegí una hora</dd>
+          </div>
+          <div class="resumen-total">
+            <dt>Precio</dt>
+            <dd id="resumenPrecio">—</dd>
+          </div>
+        </dl>
+
+        <p class="resumen-nota">
+          Precios de ejemplo. El negocio confirma la cita y puede enviar
+          un recordatorio por WhatsApp.
+        </p>
+
+        <p class="resumen-estado" id="resumenEstado" role="status" aria-live="polite">
+          Paso 1 de 3
+        </p>
+
+      </aside>
+
+    </div>
+
+    <!-- AGENDA DEL NEGOCIO -->
+    <section class="agenda" id="agendaNegocio" aria-labelledby="tituloAgenda" hidden>
+      <div class="agenda-cabecera">
+        <div>
+          <p class="demo-etiqueta">Vista del negocio</p>
+          <h2 id="tituloAgenda" tabindex="-1">Agenda de ejemplo</h2>
+          <p class="agenda-fecha" id="agendaFecha"></p>
+        </div>
+        <p class="agenda-contador" id="agendaContador" aria-live="polite"></p>
+      </div>
+
+      <ul class="agenda-lista" id="agendaLista"></ul>
+
+      <p class="agenda-nota">
+        Las citas marcadas como “ejemplo” ya venían cargadas en la demo.
+        Las que reservaste desde el formulario aparecen como “tu reserva”.
+      </p>
+    </section>
+
+    <!-- LLAMADO FINAL -->
+    <section class="demo-cta" aria-labelledby="tituloCta">
+      <h2 id="tituloCta">¿Querés algo así para tu negocio?</h2>
+      <p>
+        Armamos el sistema con tus servicios, tus horarios y tus reglas de reserva.
+        Tus clientes agendan solos y tú ves la agenda ordenada desde el celular.
+      </p>
+      <div class="demo-cta-acciones">
+        <a class="btn btn-wa"
+           href="https://wa.me/50248975506?text=Hola%20Taller%20Nodo%2C%20vi%20la%20demo%20de%20citas%20y%20reservas%20y%20quiero%20un%20sistema%20as%C3%AD%20para%20mi%20negocio."
+           target="_blank" rel="noopener">
+          Quiero un sistema de citas
+        </a>
+        <a class="btn btn-borde" href="servicios/citas-reservas.html">
+          Ver el servicio
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    © 2026 Taller Nodo · Proyecto de Alan Monterroso · Guatemala
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante"
+     href="https://wa.me/50248975506?text=Hola%20Taller%20Nodo%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+     target="_blank" rel="noopener"
+     aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script src="../js/demo-citas.js"></script>
+
+</body>
+
+</html>
