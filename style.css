@@ -118,6 +118,12 @@ nav ul li a:hover{
   color:#dcdcdc;
 }
 
+/* Varios párrafos seguidos en el hero (página Nosotros) */
+
+.hero-content p + p{
+  margin-top:18px;
+}
+
 /* BOTON */
 
 .btn{
