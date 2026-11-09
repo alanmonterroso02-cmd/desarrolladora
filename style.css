@@ -746,14 +746,6 @@ footer a:hover{
   color:#ffd77a;
 }
 
-/* Datos que todavía no existen */
-
-.dato-pendiente{
-  margin-top:6px;
-  font-size:14px;
-  color:#ffd77a;
-}
-
 /* Aviso para servicios que todavía no están listos */
 
 .servicio-estado{

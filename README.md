@@ -193,8 +193,7 @@ de Cloudflare sí permite uso comercial (Vercel Hobby es solo personal).
 
 - **Sitio publicado:** [PENDIENTE: dominio nuevo]
 - **Proyecto en Cloudflare:** `[PENDIENTE: proyecto en Cloudflare]`
-- **Cuenta:** asociacionmonterrosogt@gmail.com (pendiente de cambiar a un
-  correo con el dominio nuevo)
+- **Cuenta:** alanmonterroso02@gmail.com
 - **Rama de producción:** `main`
 
 La primera publicación ya se hizo desde esta computadora con Wrangler.

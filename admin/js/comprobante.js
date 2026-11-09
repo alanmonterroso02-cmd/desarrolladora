@@ -22,9 +22,7 @@ import { listaPiezas, piezaConDatos } from "../../js/personalizacion.js";
 
 const NEGOCIO = {
   nombre: "Taller Nodo",
-  // [PENDIENTE: correo nuevo con dominio nuevo]
-  // Se mantiene el correo actual para no dejar el comprobante sin contacto.
-  contacto: "WhatsApp: +502 4897-5506   ·   asociacionmonterrosogt@gmail.com   ·   Guatemala"
+  contacto: "WhatsApp: +502 4897-5506   ·   alanmonterroso02@gmail.com   ·   Guatemala"
 };
 
 const RUTA_JSPDF =

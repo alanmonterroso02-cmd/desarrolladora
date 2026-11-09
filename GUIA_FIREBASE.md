@@ -128,8 +128,9 @@ Objetivo de las reglas:
   (así compran sin necesidad de cuenta).
 - Que **cada cliente** solo pueda leer y escribir sus propios datos.
 
-Estas reglas ya traen puesto el correo del administrador
-(`asociacionmonterrosogt@gmail.com`); cámbialo ahí si usas otro. Pégalas en
+Estas reglas ya traen puestos los correos del administrador
+(`alanmonterroso02@gmail.com` y el anterior, para no perder el acceso).
+Cámbialos ahí si usas otros. Pégalas en
 **Firestore Database > Reglas > Publicar**:
 
 ```
