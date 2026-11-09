@@ -1,0 +1,482 @@
+/* ============================================================
+   DEMO-INVENTARIO.CSS - Inventario y ventas (demostración)
+   Taller Nodo
+   Tema oscuro + azul #00bfff, igual que el resto del sitio.
+   ============================================================ */
+
+:root {
+  --azul: #00bfff;
+  --azul-oscuro: #0099cc;
+  --fondo: #0b0f1a;
+  --tarjeta: #111827;
+  --tarjeta-2: #0e1526;
+  --borde: rgba(255, 255, 255, 0.1);
+  --texto-suave: #d5d5d5;
+  --texto-tenue: #a7b0c0;
+  --exito: #3ddc97;
+  --alerta: #ffb3b3;
+  --alerta-fondo: rgba(255, 77, 77, 0.12);
+}
+
+/* ---------- Utilidades ---------- */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Encabezado ---------- */
+
+.demo-cabecera {
+  max-width: 780px;
+  padding-top: 34px;
+}
+
+.demo-etiqueta {
+  margin: 0 0 10px;
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.demo-cabecera h1 {
+  margin-bottom: 12px;
+}
+
+.demo-cabecera p:not(.demo-etiqueta) {
+  max-width: 62ch;
+  color: var(--texto-suave);
+}
+
+/* ---------- Aviso de demo ---------- */
+
+.demo-aviso {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--azul);
+  background: var(--tarjeta);
+  border-radius: 0 10px 10px 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demo-aviso strong {
+  color: #fff;
+}
+
+/* ---------- Resumen rápido ---------- */
+
+.resumen-rapido {
+  margin: 0 0 28px;
+}
+
+.resumen-rapido h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.tarjetas-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta {
+  padding: 18px 16px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.tarjeta.alerta {
+  border-color: rgba(255, 179, 179, 0.45);
+}
+
+.tarjeta .valor {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.tarjeta.alerta .valor {
+  color: #ff6b6b;
+}
+
+.tarjeta:not(.alerta) .valor {
+  color: var(--azul);
+}
+
+.tarjeta .etiqueta {
+  color: var(--texto-tenue);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Distribución ---------- */
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.inventario-panel,
+.ventas-panel,
+.formulario-panel,
+.caja-panel {
+  min-width: 0;
+}
+
+/* ---------- Tablas ---------- */
+
+table.tabla-inventario,
+table.tabla-carrito,
+table.tabla-movimientos {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+table.tabla-inventario th,
+table.tabla-inventario td,
+table.tabla-carrito th,
+table.tabla-carrito td,
+table.tabla-movimientos th,
+table.tabla-movimientos td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+  font-size: 14px;
+}
+
+table.tabla-inventario th,
+table.tabla-carrito th,
+table.tabla-movimientos th {
+  background: var(--tarjeta-2);
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+table.tabla-inventario tr:last-child td,
+table.tabla-carrito tr:last-child td,
+table.tabla-movimientos tr:last-child td {
+  border-bottom: 0;
+}
+
+td.accion,
+th.accion {
+  text-align: center;
+  width: 80px;
+}
+
+/* ---------- Acciones ---------- */
+
+.acciones-inventario {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.acciones-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.acciones-carrito {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.acciones-caja {
+  margin-top: 20px;
+}
+
+/* ---------- Formularios ---------- */
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: #0e1526;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--azul);
+}
+
+.error {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--alerta-fondo);
+  border-left: 3px solid #ff4d4d;
+  color: var(--alerta);
+  font-size: 13px;
+}
+
+.demo-privacidad {
+  margin: 14px 0 0;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.demo-vacio {
+  margin: 16px 0;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+/* ---------- Carrito y totales ---------- */
+
+.total-venta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--tarjeta-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.total-venta span:first-child {
+  color: var(--texto-suave);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.total-venta span:last-child {
+  color: var(--azul);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- Resumen de caja ---------- */
+
+.resumen-caja {
+  padding: 22px;
+  background: linear-gradient(160deg, #13233a, var(--tarjeta) 55%);
+  border: 1px solid rgba(0, 191, 255, 0.28);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.fila-caja {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 15px;
+}
+
+.fila-caja:last-child {
+  border-bottom: 0;
+}
+
+.fila-caja.destacado {
+  color: var(--exito);
+  font-weight: 700;
+  font-size: 18px;
+  border-top: 2px solid var(--exito);
+  padding-top: 14px;
+  margin-top: 10px;
+}
+
+.fila-caja span:last-child {
+  font-weight: 600;
+}
+
+/* ---------- Botón con borde ---------- */
+
+.btn-borde {
+  background: transparent;
+  color: var(--azul);
+  box-shadow: inset 0 0 0 1px var(--azul);
+}
+
+.btn-borde:hover {
+  background: rgba(0, 191, 255, 0.12);
+  color: #fff;
+}
+
+.btn-ancho {
+  width: 100%;
+}
+
+/* ---------- Tags de estado ---------- */
+
+.tag-alerta,
+.tag-ok {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tag-alerta {
+  background: rgba(255, 179, 179, 0.2);
+  color: #ff6b6b;
+}
+
+.tag-ok {
+  background: rgba(61, 220, 151, 0.2);
+  color: var(--exito);
+}
+
+td.alerta {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+/* ---------- Botones mini de tabla ---------- */
+
+.btn-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: #1f2937;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-mini:hover {
+  background: var(--azul);
+  border-color: var(--azul);
+}
+
+.btn-mini.btn-eliminar:hover {
+  background: #ff4d4d;
+  border-color: #ff4d4d;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 860px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .barra .contenedor {
+    flex-wrap: wrap;
+  }
+
+  .barra-acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tarjetas-resumen {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  table.tabla-inventario,
+  table.tabla-carrito,
+  table.tabla-movimientos {
+    font-size: 12px;
+  }
+
+  table.tabla-inventario th,
+  table.tabla-inventario td,
+  table.tabla-carrito th,
+  table.tabla-carrito td,
+  table.tabla-movimientos th,
+  table.tabla-movimientos td {
+    padding: 8px 10px;
+  }
+
+  .acciones-inventario {
+    flex-direction: column;
+  }
+
+  .acciones-inventario button {
+    width: 100%;
+  }
+
+  .resumen-rapido h2 {
+    font-size: 20px;
+  }
+
+  .demo-cabecera h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

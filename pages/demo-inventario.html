@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+
+  <title>Inventario y ventas de ejemplo | Taller Nodo</title>
+
+  <meta name="description" content="Demostración interactiva de control de inventario y ventas: registre productos, haga ventas y vea el cierre de caja.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="Taller Nodo">
+  <meta property="og:title" content="Inventario y ventas de ejemplo | Taller Nodo">
+  <meta property="og:description" content="Demostración interactiva de control de inventario y ventas: registre productos, haga ventas y vea el cierre de caja.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Inventario y ventas de ejemplo | Taller Nodo">
+  <meta name="twitter:description" content="Demostración interactiva de control de inventario y ventas: registre productos, haga ventas y vea el cierre de caja.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/demo-inventario.css">
+
+</head>
+
+<body>
+
+  <!-- BARRA -->
+  <header class="barra">
+    <div class="contenedor">
+
+      <a href="../index.html" class="barra-marca">
+        Ferretería El Clavo
+        <small>Inventario y ventas de demostración</small>
+      </a>
+
+      <div class="barra-acciones">
+        <a href="../index.html" class="barra-enlace">Volver al sitio</a>
+        <button id="btnCaja" class="btn btn-chico btn-borde" type="button" aria-pressed="false">
+          Modo caja
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ENCABEZADO -->
+  <main class="contenedor">
+
+    <div class="pagina-cabecera demo-cabecera">
+      <p class="demo-etiqueta">Demo interactiva</p>
+      <h1>Controle su inventario y sus ventas</h1>
+      <p>
+        Así puede registrar productos, hacer ventas y ver el cierre de caja
+        desde el celular o la computadora, sin cuadernos ni cálculos a mano.
+      </p>
+    </div>
+
+    <p class="demo-aviso">
+      <strong>Negocio ficticio.</strong> Ferretería El Clavo, sus productos,
+      precios y existencias son de ejemplo. No se registra ninguna venta real.
+    </p>
+
+    <noscript>
+      <p class="demo-aviso">
+        Esta demo necesita JavaScript para funcionar. Podés escribirnos por
+        WhatsApp si querés conocer el sistema.
+      </p>
+    </noscript>
+
+    <!-- RESUMEN RÁPIDO -->
+    <section class="resumen-rapido" aria-labelledby="tituloResumenRapido">
+      <h2 id="tituloResumenRapido">Hoy en su negocio</h2>
+
+      <div class="tarjetas-resumen">
+        <div class="tarjeta">
+          <div class="valor" id="resumenVentas">Q0</div>
+          <div class="etiqueta">Ventas del día</div>
+        </div>
+        <div class="tarjeta">
+          <div class="valor" id="resumenGanancia">Q0</div>
+          <div class="etiqueta">Ganancia estimada</div>
+        </div>
+        <div class="tarjeta">
+          <div class="valor" id="resumenProductos">0</div>
+          <div class="etiqueta">Productos registrados</div>
+        </div>
+        <div class="tarjeta alerta">
+          <div class="valor" id="resumenStockBajo">0</div>
+          <div class="etiqueta">Stock bajo</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="demo-layout">
+
+      <!-- INVENTARIO -->
+      <section class="inventario-panel" aria-labelledby="tituloInventario">
+
+        <h2 id="tituloInventario">Productos</h2>
+
+        <div class="acciones-inventario">
+          <button class="btn btn-borde" id="btnNuevoProducto" type="button">
+            + Nuevo producto
+          </button>
+        </div>
+
+        <table class="tabla-inventario" id="tablaInventario">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio venta</th>
+              <th>Precio costo</th>
+              <th>Existencia</th>
+              <th>Estado</th>
+              <th class="accion">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoInventario"></tbody>
+        </table>
+
+        <p class="demo-vacio" id="vacioInventario" hidden>
+          No hay productos registrados. Agregue uno para comenzar.
+        </p>
+
+      </section>
+
+      <!-- FORMULARIO PRODUCTO -->
+      <section class="formulario-panel" id="panelProducto" aria-labelledby="tituloFormulario" hidden>
+        <h2 id="tituloFormulario" tabindex="-1">Nuevo producto</h2>
+
+        <form id="formProducto" novalidate>
+
+          <div class="campo">
+            <label for="nombreProducto">Nombre del producto</label>
+            <input id="nombreProducto" name="nombre" type="text" autocomplete="off"
+                   placeholder="Ej: Martillo de carpintero" required
+                   aria-describedby="errorProducto">
+          </div>
+
+          <div class="campos-grid">
+            <div class="campo">
+              <label for="precioVenta">Precio de venta</label>
+              <input id="precioVenta" name="precioVenta" type="number" step="0.01" min="0"
+                     placeholder="Q0.00" required>
+            </div>
+
+            <div class="campo">
+              <label for="precioCosto">Precio de costo</label>
+              <input id="precioCosto" name="precioCosto" type="number" step="0.01" min="0"
+                     placeholder="Q0.00" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="existencia">Existencia inicial</label>
+            <input id="existencia" name="existencia" type="number" min="0"
+                   placeholder="0" required>
+          </div>
+
+          <div class="campo">
+            <label for="stockMinimo">Stock mínimo (alerta)</label>
+            <input id="stockMinimo" name="stockMinimo" type="number" min="0"
+                   placeholder="5" required>
+          </div>
+
+          <p class="error" id="errorProducto" role="alert" hidden></p>
+
+          <div class="acciones-formulario">
+            <button class="btn btn-borde" type="button" id="btnCancelarProducto">Cancelar</button>
+            <button class="btn" type="submit">Guardar producto</button>
+          </div>
+
+          <p class="demo-privacidad">
+            Demo sin servidor: los datos no se guardan. Al recargar, todo vuelve al inicio.
+          </p>
+        </form>
+      </section>
+
+      <!-- VENTAS -->
+      <section class="ventas-panel" id="panelVentas" aria-labelledby="tituloVentas" hidden>
+        <h2 id="tituloVentas">Nueva venta</h2>
+
+        <div class="venta-formulario">
+
+          <div class="campo">
+            <label for="productoVenta">Seleccionar producto</label>
+            <select id="productoVenta" name="productoVenta" required>
+              <option value="">Elegí un producto...</option>
+            </select>
+          </div>
+
+          <div class="campos-grid">
+            <div class="campo">
+              <label for="cantidadVenta">Cantidad</label>
+              <input id="cantidadVenta" name="cantidadVenta" type="number" min="1" value="1" required>
+            </div>
+          </div>
+
+          <p class="demo-vacio" id="disponibilidad" style="margin:8px 0 0;"></p>
+
+          <button class="btn btn-ancho" type="button" id="btnAgregarVenta">Agregar a la venta</button>
+
+        </div>
+
+        <div class="carrito-venta" id="carritoVenta" hidden>
+          <h3>Productos de la venta</h3>
+          <table class="tabla-carrito">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cant.</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th class="accion">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoCarrito"></tbody>
+          </table>
+
+          <div class="total-venta">
+            <span>Total</span>
+            <span id="totalVenta">Q0.00</span>
+          </div>
+
+          <div class="acciones-carrito">
+            <button class="btn btn-borde" type="button" id="btnVaciarVenta">Vaciar venta</button>
+            <button class="btn" type="button" id="btnFinalizarVenta">Finalizar venta</button>
+          </div>
+        </div>
+
+        <p class="error" id="errorVenta" role="alert" hidden></p>
+      </section>
+
+    </div>
+
+    <!-- CAJA / CIERRE -->
+    <section class="caja-panel" id="panelCaja" aria-labelledby="tituloCaja" hidden>
+      <h2 id="tituloCaja">Cierre de caja</h2>
+
+      <div class="resumen-caja">
+        <div class="fila-caja">
+          <span>Ventas del día</span>
+          <span id="cajaVentas">Q0.00</span>
+        </div>
+        <div class="fila-caja">
+          <span>Costo de los productos vendidos</span>
+          <span id="cajaCosto">Q0.00</span>
+        </div>
+        <div class="fila-caja destacado">
+          <span>Ganancia del día</span>
+          <span id="cajaGanancia">Q0.00</span>
+        </div>
+      </div>
+
+      <h3>Movimientos recientes</h3>
+      <table class="tabla-movimientos">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Tipo</th>
+            <th>Producto</th>
+            <th>Cant.</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoMovimientos"></tbody>
+      </table>
+
+      <p class="demo-vacio" id="vacioMovimientos" hidden>No hay movimientos hoy.</p>
+
+      <div class="acciones-caja">
+        <button class="btn btn-borde" type="button" id="btnCerrarCaja">Cerrar caja de demostración</button>
+      </div>
+    </section>
+
+    <!-- LLAMADO FINAL -->
+    <section class="demo-cta" aria-labelledby="tituloCta">
+      <h2 id="tituloCta">¿Querés algo así para tu negocio?</h2>
+      <p>
+        Armamos el sistema con sus productos, precios y reglas de stock.
+        Cada venta descuenta el inventario y ve la ganancia real al instante.
+      </p>
+      <div class="demo-cta-acciones">
+        <a class="btn btn-wa"
+           href="https://wa.me/50248975506?text=Hola%20Taller%20Nodo%2C%20vi%20la%20demo%20de%20inventario%20y%20ventas%20y%20quiero%20un%20sistema%20as%C3%AD%20para%20mi%20negocio."
+           target="_blank" rel="noopener">
+          Quiero un sistema de inventario
+        </a>
+        <a class="btn btn-borde" href="servicios/inventario-ventas.html">
+          Ver el servicio
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    © 2026 Taller Nodo · Proyecto de Alan Monterroso · Guatemala
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante"
+     href="https://wa.me/50248975506?text=Hola%20Taller%20Nodo%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+     target="_blank" rel="noopener"
+     aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script src="../js/demo-inventario.js"></script>
+
+</body>
+
+</html>
