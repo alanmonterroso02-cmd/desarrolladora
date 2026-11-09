@@ -665,6 +665,52 @@ footer a:hover{
   height:100%;
 }
 
+/* Pasos de trabajo */
+
+.pasos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:24px;
+}
+
+.paso{
+  background:#111827;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:26px;
+}
+
+.paso-numero{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  margin-bottom:16px;
+  border-radius:50%;
+  background:#00bfff;
+  color:#0b0f1a;
+  font-size:18px;
+  font-weight:700;
+}
+
+.paso h3{
+  margin-bottom:10px;
+  color:#00bfff;
+  font-size:20px;
+}
+
+.paso p{
+  color:#d5d5d5;
+  line-height:1.7;
+}
+
+.paso-tiempo{
+  margin-top:12px;
+  font-size:14px;
+  color:#ffd77a;
+}
+
 /* Aviso para servicios que todavía no están listos */
 
 .servicio-estado{
