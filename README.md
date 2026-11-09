@@ -135,7 +135,7 @@ Se agregaron servicios, precios y una demo **sin cambiar** el estilo ni
 la estructura existente:
 
 ```
-js/paquetes.js                  → ARCHIVO ÚNICO de precios (editar aquí)
+(los precios están escritos directamente en index.html)
 pages/servicios/
   catalogo-whatsapp.html        → Catálogo con pedidos por WhatsApp
   citas-reservas.html           → Sistema de citas y reservas
@@ -149,9 +149,10 @@ pages/productos/marcador-cancha.html
 
 ### Precios
 
-Todos los paquetes y sus valores están en **`js/paquetes.js`**. Para
-cambiar un precio, un texto o el orden de las tarjetas, edita solo ese
-archivo: la sección "Paquetes y precios" del inicio se arma sola.
+Todos los paquetes y sus valores están escritos directamente en
+**`index.html`**, dentro de la sección "Paquetes y precios". El HTML
+incluye precios, características y botones de WhatsApp, así que la
+sección se ve completa aunque JavaScript esté desactivado.
 
 ### Pedido por WhatsApp
 
