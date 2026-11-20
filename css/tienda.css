@@ -1646,30 +1646,30 @@ body {
   }
 }
 
-/* ---------- Computadora: filtros a la derecha ---------- */
+/* ---------- Computadora: filtros a la izquierda ---------- */
 
 @media (min-width: 900px) {
 
   .tienda-layout {
-    grid-template-columns: minmax(0, 1fr) 252px;
+    grid-template-columns: 252px minmax(0, 1fr);
     gap: 34px;
   }
 
   .tienda-resultados {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
   }
 
   .tienda-filtros {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
     position: sticky;
     top: 88px;
     background: none;
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.07);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 0;
-    padding: 2px 0 2px 24px;
+    padding: 2px 24px 2px 0;
   }
 
   .filtro-bloque {
