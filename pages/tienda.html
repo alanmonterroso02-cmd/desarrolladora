@@ -71,8 +71,109 @@
 
   <!-- CATÁLOGO -->
   <main class="contenedor">
-    <div id="estadoCatalogo"></div>
-    <div id="listaProductos"></div>
+
+    <!-- BUSCADOR (siempre visible, también en celular) -->
+    <div class="tienda-buscador">
+      <div class="buscador-caja">
+        <svg class="buscador-lupa" viewBox="0 0 24 24" width="20" height="20"
+             aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"
+                d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.2-4.2"/>
+        </svg>
+        <input type="search" id="buscador" autocomplete="off"
+               placeholder="Buscar producto o categoría…"
+               aria-label="Buscar producto o categoría"
+               aria-autocomplete="list" aria-controls="sugerencias">
+        <button type="button" id="limpiarBusqueda" class="buscador-limpiar"
+                aria-label="Borrar búsqueda" hidden>&times;</button>
+        <div id="sugerencias" class="sugerencias" role="listbox" hidden></div>
+      </div>
+    </div>
+
+    <div class="tienda-layout">
+
+      <!-- FILTROS -->
+      <aside class="tienda-filtros" id="panelFiltros">
+
+        <button type="button" class="filtros-toggle" id="toggleFiltros"
+                aria-expanded="false" aria-controls="cuerpoFiltros">
+          <span>Filtros</span>
+          <span class="filtros-toggle-icono" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="filtros-cuerpo" id="cuerpoFiltros">
+
+          <div class="filtro-bloque">
+            <h3 class="filtro-titulo">Precio</h3>
+
+            <div class="precio-fila">
+              <label class="precio-campo">
+                <span>Mín</span>
+                <input type="number" id="precioMin" min="0" step="1"
+                       inputmode="numeric" placeholder="Q0">
+              </label>
+              <span class="precio-guion" aria-hidden="true">–</span>
+              <label class="precio-campo">
+                <span>Máx</span>
+                <input type="number" id="precioMax" min="0" step="1"
+                       inputmode="numeric" placeholder="Q999">
+              </label>
+            </div>
+
+            <div class="filtros" id="rangosPrecio">
+              <button type="button" class="filtro filtro-chico activo" data-rango="">
+                Todos
+              </button>
+              <button type="button" class="filtro filtro-chico" data-rango="0-10">
+                Hasta Q10
+              </button>
+              <button type="button" class="filtro filtro-chico" data-rango="10-20">
+                Q10 – Q20
+              </button>
+              <button type="button" class="filtro filtro-chico" data-rango="20-">
+                Más de Q20
+              </button>
+            </div>
+          </div>
+
+          <div class="filtro-bloque">
+            <h3 class="filtro-titulo">Categorías</h3>
+            <div class="chips" id="chipsCategorias"></div>
+          </div>
+
+          <button type="button" class="btn btn-gris btn-ancho" id="limpiarFiltros">
+            Limpiar filtros
+          </button>
+
+        </div>
+
+      </aside>
+
+      <!-- RESULTADOS -->
+      <section class="tienda-resultados" aria-live="polite">
+
+        <div class="resultados-cabecera">
+          <p class="resumen-resultados" id="resumenResultados"></p>
+
+          <label class="ordenar-caja">
+            <span class="mini">Ordenar</span>
+            <select id="ordenar">
+              <option value="relevancia">Relevancia</option>
+              <option value="precio-asc">Precio: menor primero</option>
+              <option value="precio-desc">Precio: mayor primero</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="estadoCatalogo"></div>
+        <div id="listaProductos"></div>
+
+      </section>
+
+    </div>
+
   </main>
 
   <!-- MODAL DE DETALLE -->
