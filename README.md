@@ -111,6 +111,25 @@ En el panel, **Productos** e **Inventario** tienen pestañas para ver
 **Todos**, solo **Productos personalizados** o solo
 **Videovigilancia**, con el conteo de cada sección.
 
+### Subida múltiple de imágenes (noviembre 2026)
+
+En `admin/productos.html` el campo **Imagen** ahora acepta **varias fotos a la vez**:
+
+- Seleccionás varias imágenes (Ctrl+clic o Shift+clic).
+- Cada foto se recorta automáticamente a **1:1 (cuadrado, 600×600)** para
+  las tarjetas de la tienda y a **4:3 (900×675)** para el modal de detalle.
+- Se muestra una galería de previas con botón para quitar cada una.
+- Al guardar:
+  - Si subís **una foto**: crea/actualiza un producto normal.
+  - Si subís **varias fotos**: crea **un producto por foto** con los mismos
+    datos del formulario (nombre, precio, stock, categoría, sección, etc.).
+    El nombre se numerado automáticamente: “Producto 1”, “Producto 2”…
+- En edición: solo se maneja una imagen (la existente o la primera nueva).
+
+Las dos versiones de cada imagen se guardan en Firestore:
+- `imagen` → versión cuadrada (1:1) para tarjetas.
+- `imagenDetalle` → versión 4:3 para el modal de detalle.
+
 Los nombres de categoría se muestran en plural y con mayúscula
 (Llaveros, Pegatinas, Colgantes, Accesorios, Personalizables), pero en
 Firestore se guarda el valor original: los filtros siguen funcionando.
