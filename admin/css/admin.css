@@ -733,3 +733,74 @@ body.protegido .verificando {
     animation: none;
   }
 }
+
+/* ---------- Filtro por sección (Productos / Videovigilancia) ---------- */
+
+.filtro-secciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.filtro-seccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  background: #182234;
+  border: 1px solid var(--borde);
+  border-radius: 30px;
+  color: #d1d5db;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filtro-seccion:hover {
+  border-color: rgba(0, 191, 255, 0.45);
+  color: #fff;
+}
+
+.filtro-seccion.activo {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #08111f;
+  font-weight: 600;
+}
+
+.filtro-seccion-cuenta {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.filtro-seccion.activo .filtro-seccion-cuenta {
+  background: rgba(8, 17, 31, 0.22);
+  color: #08111f;
+}
+
+.insignia-seccion {
+  margin-top: 6px;
+  padding: 3px 9px;
+  background: rgba(0, 191, 255, 0.14);
+  color: #8fe6ff;
+  font-size: 11px;
+}
+
+/* En la tabla de productos las acciones van una debajo de otra
+   para que la tarjeta no necesite scroll horizontal. */
+#listaProductos td:last-child .btn {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+}
+
+#listaProductos td:last-child .btn:last-child {
+  margin-bottom: 0;
+}

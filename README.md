@@ -107,6 +107,10 @@ tarjetas de sección y, dentro de cada sección, las tarjetas de
 categorías. La sección también se puede abrir directo con
 `/pages/tienda?seccion=videovigilancia`.
 
+En el panel, **Productos** e **Inventario** tienen pestañas para ver
+**Todos**, solo **Productos personalizados** o solo
+**Videovigilancia**, con el conteo de cada sección.
+
 Los nombres de categoría se muestran en plural y con mayúscula
 (Llaveros, Pegatinas, Colgantes, Accesorios, Personalizables), pero en
 Firestore se guarda el valor original: los filtros siguen funcionando.

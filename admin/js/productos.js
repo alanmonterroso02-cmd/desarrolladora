@@ -21,6 +21,17 @@ import { aviso, escapar, precio } from "../../js/comun.js";
 let editando = null;
 let productos = [];
 
+// Filtro por sección de la tienda (Productos / Videovigilancia)
+let seccionFiltro = "";
+
+function seccionDe(p) {
+  return p.seccion === "videovigilancia" ? "videovigilancia" : "personalizados";
+}
+
+function nombreSeccion(valor) {
+  return valor === "videovigilancia" ? "Videovigilancia" : "Personalizados";
+}
+
 // ------------------------------------------------------------
 //  CATEGORÍAS
 //  No hay una colección aparte: una categoría existe porque
@@ -279,6 +290,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const btnCancelar = document.getElementById("btnCancelar");
   const tituloForm = document.getElementById("tituloForm");
 
+  const filtroSecciones = document.getElementById("filtroSecciones");
   const tablaCategorias = document.getElementById("tablaCategorias");
   const inputNuevaCategoria = document.getElementById("nuevaCategoria");
   const btnAgregarCategoria = document.getElementById("btnAgregarCategoria");
@@ -317,7 +329,33 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     actualizarSugerenciasCategorias();
     dibujarCategorias();
+    pintarFiltroSecciones();
     aplicarFiltro();
+  }
+
+  function pintarFiltroSecciones() {
+
+    if (!filtroSecciones) return;
+
+    const cuentas = {
+      "": productos.length,
+      personalizados: productos.filter(
+        (p) => seccionDe(p) === "personalizados").length,
+      videovigilancia: productos.filter(
+        (p) => seccionDe(p) === "videovigilancia").length
+    };
+
+    filtroSecciones.querySelectorAll("[data-filtro-seccion]").forEach((boton) => {
+
+      const clave = boton.dataset.filtroSeccion;
+      const activo = clave === seccionFiltro;
+
+      boton.classList.toggle("activo", activo);
+      boton.setAttribute("aria-selected", activo ? "true" : "false");
+
+      const cuenta = boton.querySelector("[data-cuenta-seccion-admin]");
+      if (cuenta) cuenta.textContent = cuentas[clave] || 0;
+    });
   }
 
   function filaProducto(p) {
@@ -332,6 +370,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           <span class="mini">${escapar(p.categoria || "")}</span>
           ${p.personalizable ? ' <span class="mini">· personalizable</span>' : ""}
           ${p.destacado ? ' <span class="mini">· ★ destacado</span>' : ""}
+          <br>
+          <span class="insignia insignia-seccion">
+            ${escapar(nombreSeccion(seccionDe(p)))}
+          </span>
         </td>
         <td>${precio(p.precio)}</td>
         <td>${p.precioCosto ? precio(p.precioCosto) : '<span class="mini">—</span>'}</td>
@@ -351,14 +393,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const texto = buscador.value.toLowerCase().trim();
 
-    const resultado = texto
-      ? productos.filter((p) =>
-          String(p.nombre || "").toLowerCase().includes(texto))
-      : productos;
+    const resultado = productos.filter((p) => {
+      if (seccionFiltro && seccionDe(p) !== seccionFiltro) return false;
+      if (!texto) return true;
+      return String(p.nombre || "").toLowerCase().includes(texto);
+    });
 
     if (!resultado.length) {
       tabla.innerHTML =
-        `<tr><td colspan="6" class="mini">No hay productos</td></tr>`;
+        `<tr><td colspan="6" class="mini">${
+          seccionFiltro
+            ? "No hay productos en esta sección"
+            : "No hay productos"
+        }</td></tr>`;
       return;
     }
 
@@ -484,6 +531,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   btnCancelar.addEventListener("click", resetear);
 
   buscador.addEventListener("input", aplicarFiltro);
+
+  // ---------- Filtro por sección ----------
+
+  if (filtroSecciones) {
+    filtroSecciones.addEventListener("click", (e) => {
+
+      const boton = e.target.closest("[data-filtro-seccion]");
+      if (!boton) return;
+
+      seccionFiltro = boton.dataset.filtroSeccion;
+      pintarFiltroSecciones();
+      aplicarFiltro();
+    });
+  }
 
   // ---------- Gestor de categorías ----------
 

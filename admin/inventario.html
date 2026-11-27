@@ -60,6 +60,25 @@
 
       <div class="tarjeta">
 
+        <div class="filtro-secciones" id="filtroSecciones"
+             role="tablist" aria-label="Filtrar por sección">
+          <button type="button" class="filtro-seccion activo"
+                  data-filtro-seccion="" role="tab" aria-selected="true">
+            Todos
+            <span class="filtro-seccion-cuenta" data-cuenta-seccion-admin=""></span>
+          </button>
+          <button type="button" class="filtro-seccion"
+                  data-filtro-seccion="personalizados" role="tab" aria-selected="false">
+            Productos personalizados
+            <span class="filtro-seccion-cuenta" data-cuenta-seccion-admin="personalizados"></span>
+          </button>
+          <button type="button" class="filtro-seccion"
+                  data-filtro-seccion="videovigilancia" role="tab" aria-selected="false">
+            Videovigilancia
+            <span class="filtro-seccion-cuenta" data-cuenta-seccion-admin="videovigilancia"></span>
+          </button>
+        </div>
+
         <div class="campo">
           <input type="text" id="buscarInventario" placeholder="Buscar producto…">
         </div>

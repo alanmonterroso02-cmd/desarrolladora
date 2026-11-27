@@ -18,6 +18,17 @@ import { htmlGanancia } from "./personalizados.js";
 
 let productos = [];
 
+// Filtro por sección de la tienda (Productos / Videovigilancia)
+let seccionFiltro = "";
+
+function seccionDe(p) {
+  return p.seccion === "videovigilancia" ? "videovigilancia" : "personalizados";
+}
+
+function nombreSeccion(valor) {
+  return valor === "videovigilancia" ? "Videovigilancia" : "Personalizados";
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
 
   const usuario = await protegerPagina();
@@ -27,6 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const tabla = document.getElementById("tablaInventario");
   const buscador = document.getElementById("buscarInventario");
+  const filtroSecciones = document.getElementById("filtroSecciones");
 
   // ---------- Cargar ----------
 
@@ -41,7 +53,33 @@ document.addEventListener("DOMContentLoaded", async () => {
       productos.push(p);
     });
 
+    pintarFiltroSecciones();
     aplicarFiltro();
+  }
+
+  function pintarFiltroSecciones() {
+
+    if (!filtroSecciones) return;
+
+    const cuentas = {
+      "": productos.length,
+      personalizados: productos.filter(
+        (p) => seccionDe(p) === "personalizados").length,
+      videovigilancia: productos.filter(
+        (p) => seccionDe(p) === "videovigilancia").length
+    };
+
+    filtroSecciones.querySelectorAll("[data-filtro-seccion]").forEach((boton) => {
+
+      const clave = boton.dataset.filtroSeccion;
+      const activo = clave === seccionFiltro;
+
+      boton.classList.toggle("activo", activo);
+      boton.setAttribute("aria-selected", activo ? "true" : "false");
+
+      const cuenta = boton.querySelector("[data-cuenta-seccion-admin]");
+      if (cuenta) cuenta.textContent = cuentas[clave] || 0;
+    });
   }
 
   // ---------- Fila ----------
@@ -68,6 +106,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         <td>
           <strong>${escapar(p.nombre)}</strong><br>
           <span class="mini">${escapar(p.categoria || "")}</span>
+          <br>
+          <span class="insignia insignia-seccion">
+            ${escapar(nombreSeccion(seccionDe(p)))}
+          </span>
         </td>
         <td><strong>${precio(cliente)}</strong></td>
         <td>
@@ -87,13 +129,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const texto = buscador.value.toLowerCase().trim();
 
-    const lista = texto
-      ? productos.filter((p) =>
-          String(p.nombre || "").toLowerCase().includes(texto))
-      : productos;
+    const lista = productos.filter((p) => {
+      if (seccionFiltro && seccionDe(p) !== seccionFiltro) return false;
+      if (!texto) return true;
+      return String(p.nombre || "").toLowerCase().includes(texto);
+    });
 
     if (!lista.length) {
-      tabla.innerHTML = `<tr><td colspan="10" class="mini">No hay productos</td></tr>`;
+      tabla.innerHTML = `<tr><td colspan="10" class="mini">${
+        seccionFiltro ? "No hay productos en esta sección" : "No hay productos"
+      }</td></tr>`;
       return;
     }
 
@@ -164,6 +209,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   buscador.addEventListener("input", aplicarFiltro);
+
+  // ---------- Filtro por sección ----------
+
+  if (filtroSecciones) {
+    filtroSecciones.addEventListener("click", (e) => {
+
+      const boton = e.target.closest("[data-filtro-seccion]");
+      if (!boton) return;
+
+      seccionFiltro = boton.dataset.filtroSeccion;
+      pintarFiltroSecciones();
+      aplicarFiltro();
+    });
+  }
 
   try {
     await cargar();
