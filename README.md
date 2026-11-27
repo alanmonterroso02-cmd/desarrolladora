@@ -86,6 +86,31 @@ GUIA_FIREBASE.md               → Paso a paso para conectar Firebase
    desde su propio celular con un botón, para agilizar la confirmación.
    No se envía ningún aviso automático ni se descuenta stock.
 
+### Secciones y productos destacados (noviembre 2026)
+
+La tienda se divide en dos secciones:
+
+- **Productos personalizados**: llaveros, pegatinas, colgantes, accesorios
+  y personalizables.
+- **Videovigilancia**: cámaras, grabadores, kits e instalación.
+
+Cada producto guarda dos campos nuevos, que se eligen en
+`admin/productos.html`:
+
+- `seccion`: `personalizados` (por defecto) o `videovigilancia`. Los
+  productos viejos, sin el campo, cuentan como personalizados.
+- `destacado`: si está marcado, sale en **«Productos destacados»** al
+  inicio de `/pages/tienda`.
+
+Al entrar a la tienda se ven primero los destacados, luego las dos
+tarjetas de sección y, dentro de cada sección, las tarjetas de
+categorías. La sección también se puede abrir directo con
+`/pages/tienda?seccion=videovigilancia`.
+
+Los nombres de categoría se muestran en plural y con mayúscula
+(Llaveros, Pegatinas, Colgantes, Accesorios, Personalizables), pero en
+Firestore se guarda el valor original: los filtros siguen funcionando.
+
 ### Rendimiento en conexiones lentas
 
 Pensado para celulares con internet lento:

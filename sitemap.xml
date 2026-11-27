@@ -78,4 +78,11 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>[PENDIENTE: dominio nuevo]/pages/tienda</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
 </urlset>

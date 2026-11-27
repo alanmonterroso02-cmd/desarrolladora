@@ -50,6 +50,25 @@ const panelFiltros = document.getElementById("panelFiltros");
 const cuerpoFiltros = document.getElementById("cuerpoFiltros");
 const toggleFiltros = document.getElementById("toggleFiltros");
 
+// Secciones de la tienda
+const bloqueDestacados = document.getElementById("destacadosTienda");
+const listaDestacados = document.getElementById("listaDestacados");
+const bloqueSecciones = document.getElementById("seccionesTienda");
+const cabeceraSeccion = document.getElementById("cabeceraSeccion");
+const tituloSeccion = document.getElementById("tituloSeccion");
+const btnVerTodo = document.getElementById("verTodoCatalogo");
+const bloqueCategorias = document.getElementById("tarjetasCategorias");
+const listaCategoriasTarjetas = document.getElementById("listaCategoriasTarjetas");
+
+// Cada producto tiene un campo "seccion" (se elige en el panel).
+// Los productos viejos, sin ese campo, cuentan como personalizados.
+const SECCIONES = {
+  personalizados: { nombre: "Productos personalizados" },
+  videovigilancia: { nombre: "Videovigilancia" }
+};
+
+const SECCION_PREDETERMINADA = "personalizados";
+
 // ------------------------------------------------------------
 //  Estado
 // ------------------------------------------------------------
@@ -63,6 +82,7 @@ let todos = [];
 const filtros = {
   texto: "",
   categoria: "",
+  seccion: "",
   min: null,
   max: null,
   orden: "relevancia"
@@ -87,6 +107,44 @@ function normalizar(texto) {
 
 function terminosBusqueda() {
   return normalizar(filtros.texto).split(" ").filter(Boolean);
+}
+
+// Los nombres guardados en Firestore están en minúscula. Aquí se
+// muestran bonitos, sin tocar los datos ni los filtros.
+const NOMBRES_CATEGORIA = {
+  llavero: "Llaveros",
+  pegatinas: "Pegatinas",
+  colgante: "Colgantes",
+  accesorio: "Accesorios",
+  personalisables: "Personalizables",
+  personalizables: "Personalizables",
+  otros: "Otros"
+};
+
+function nombreCategoria(valor) {
+  const original = String(valor == null ? "" : valor).trim() || "Otros";
+  const clave = normalizar(original);
+  if (NOMBRES_CATEGORIA[clave]) return NOMBRES_CATEGORIA[clave];
+  return original.charAt(0).toUpperCase() + original.slice(1);
+}
+
+function seccionDe(p) {
+  return p.seccion === "videovigilancia"
+    ? "videovigilancia"
+    : SECCION_PREDETERMINADA;
+}
+
+// Sección que viene en la dirección: /pages/tienda?seccion=videovigilancia
+function leerSeccionDeUrl() {
+  const valor = new URLSearchParams(window.location.search).get("seccion");
+  return SECCIONES[valor] ? valor : "";
+}
+
+function actualizarUrl() {
+  const url = new URL(window.location.href);
+  if (filtros.seccion) url.searchParams.set("seccion", filtros.seccion);
+  else url.searchParams.delete("seccion");
+  window.history.replaceState(null, "", url);
 }
 
 // ------------------------------------------------------------
@@ -117,9 +175,18 @@ function coincideCategoria(p) {
   return (p.categoria || "Otros") === filtros.categoria;
 }
 
+function coincideSeccion(p) {
+  if (!filtros.seccion) return true;
+  return seccionDe(p) === filtros.seccion;
+}
+
 function filtrar() {
   return todos.filter(
-    (p) => coincideTexto(p) && coincidePrecio(p) && coincideCategoria(p)
+    (p) =>
+      coincideTexto(p) &&
+      coincidePrecio(p) &&
+      coincideCategoria(p) &&
+      coincideSeccion(p)
   );
 }
 
@@ -152,6 +219,10 @@ function tarjeta(id, p) {
     ? `<span class="etiqueta">Personalizable</span>`
     : "";
 
+  const etiquetaDestacado = p.destacado
+    ? `<span class="etiqueta etiqueta-destacado">★ Destacado</span>`
+    : "";
+
   const imagen = p.imagen
     ? `<img src="${escapar(p.imagen)}"
             alt="${escapar(p.nombre)}"
@@ -164,9 +235,10 @@ function tarjeta(id, p) {
       <div class="producto-imagen">
         ${imagen}
         ${etiquetaPersonalizable}
+        ${etiquetaDestacado}
       </div>
       <div class="producto-cuerpo">
-        <span class="producto-categoria">${escapar(p.categoria || "Otros")}</span>
+        <span class="producto-categoria">${escapar(nombreCategoria(p.categoria))}</span>
         <h3>${escapar(p.nombre)}</h3>
         <p class="producto-desc">${escapar(p.descripcion || "")}</p>
         <div class="producto-pie">
@@ -194,6 +266,35 @@ function dibujar(items) {
 
   estado.innerHTML = "";
 
+  // Sección sin productos todavía: en vez de "no encontramos",
+  // invitamos a cotizar (pasa con Videovigilancia al inicio).
+  const seccionVacia =
+    filtros.seccion &&
+    !filtros.categoria &&
+    !filtros.texto.trim() &&
+    filtros.min == null &&
+    filtros.max == null &&
+    !items.length;
+
+  if (seccionVacia) {
+    const nombre = SECCIONES[filtros.seccion].nombre;
+    const mensaje = encodeURIComponent(
+      `Hola Taller Nodo, quiero cotizar ${nombre}.`
+    );
+    lista.innerHTML = `
+      <div class="sin-resultados">
+        <strong>${escapar(nombre)}: muy pronto</strong>
+        Todavía no hay productos publicados en esta sección.
+        Escribinos y te cotizamos a tu medida.
+        <br>
+        <a class="btn btn-chico" target="_blank" rel="noopener"
+           href="https://wa.me/50248975506?text=${mensaje}">
+          Cotizar por WhatsApp
+        </a>
+      </div>`;
+    return;
+  }
+
   if (!items.length) {
     lista.innerHTML = `
       <div class="sin-resultados">
@@ -214,7 +315,7 @@ function dibujar(items) {
   let titulo = "";
 
   if (filtros.categoria) {
-    titulo = filtros.categoria;
+    titulo = nombreCategoria(filtros.categoria);
   } else if (terminosBusqueda().length) {
     titulo = `Resultados para «${filtros.texto.trim()}»`;
   }
@@ -264,9 +365,22 @@ function dibujarChips() {
 
   if (!chipsCategorias) return;
 
-  // Para la cuenta se toman en cuenta el texto y el precio,
-  // pero NO la categoría: así se ve cuántos hay en cada una.
-  const base = todos.filter((p) => coincideTexto(p) && coincidePrecio(p));
+  // Dentro de una sección, las tarjetas de categorías hacen ese
+  // trabajo: no hace falta repetir los chips en la barra lateral.
+  const bloqueChips = chipsCategorias.closest(".filtro-bloque");
+  if (bloqueChips) bloqueChips.hidden = !!filtros.seccion;
+
+  if (filtros.seccion) {
+    chipsCategorias.innerHTML = "";
+    return;
+  }
+
+  // Para la cuenta se toman en cuenta el texto, el precio y la
+  // sección, pero NO la categoría: así se ve cuántos hay en cada una.
+  const deSeccion = todos.filter(coincideSeccion);
+  const base = deSeccion.filter(
+    (p) => coincideTexto(p) && coincidePrecio(p)
+  );
 
   const cuentas = new Map();
 
@@ -275,8 +389,8 @@ function dibujarChips() {
     cuentas.set(nombre, (cuentas.get(nombre) || 0) + 1);
   });
 
-  const nombres = [...new Set(todos.map((p) => p.categoria || "Otros"))]
-    .sort((a, b) => a.localeCompare(b, "es"));
+  const nombres = [...new Set(deSeccion.map((p) => p.categoria || "Otros"))]
+    .sort((a, b) => nombreCategoria(a).localeCompare(nombreCategoria(b), "es"));
 
   const chip = (valor, texto, total, activo) => `
     <button type="button" class="chip${activo ? " activo" : ""}"
@@ -291,10 +405,139 @@ function dibujarChips() {
     chip("", "Todas", base.length, !filtros.categoria) +
     nombres
       .map((nombre) =>
-        chip(nombre, nombre, cuentas.get(nombre) || 0,
+        chip(nombre, nombreCategoria(nombre), cuentas.get(nombre) || 0,
              filtros.categoria === nombre)
       )
       .join("");
+}
+
+// ------------------------------------------------------------
+//  Secciones y categorías (tarjetas)
+// ------------------------------------------------------------
+
+function dibujarSecciones() {
+
+  if (!bloqueSecciones) return;
+
+  [...bloqueSecciones.querySelectorAll("[data-seccion]")].forEach((boton) => {
+
+    const id = boton.dataset.seccion;
+    const total = todos.filter((p) => seccionDe(p) === id).length;
+    const activa = filtros.seccion === id;
+
+    boton.classList.toggle("activa", activa);
+    boton.setAttribute("aria-pressed", activa ? "true" : "false");
+
+    const cuenta = boton.querySelector("[data-cuenta-seccion]");
+    if (cuenta) {
+      cuenta.textContent = total === 1
+        ? "1 producto"
+        : `${total} productos`;
+    }
+  });
+}
+
+function dibujarCabeceraSeccion() {
+
+  if (!cabeceraSeccion) return;
+
+  const activa = !!filtros.seccion;
+
+  cabeceraSeccion.hidden = !activa;
+
+  if (activa) {
+    tituloSeccion.textContent = SECCIONES[filtros.seccion].nombre;
+  }
+}
+
+function dibujarTarjetasCategorias() {
+
+  if (!bloqueCategorias || !listaCategoriasTarjetas) return;
+
+  if (!filtros.seccion) {
+    bloqueCategorias.hidden = true;
+    listaCategoriasTarjetas.innerHTML = "";
+    return;
+  }
+
+  const base = todos.filter((p) => seccionDe(p) === filtros.seccion);
+
+  const cuentas = new Map();
+
+  base.forEach((p) => {
+    const nombre = p.categoria || "Otros";
+    cuentas.set(nombre, (cuentas.get(nombre) || 0) + 1);
+  });
+
+  const nombres = [...cuentas.keys()]
+    .sort((a, b) => nombreCategoria(a).localeCompare(nombreCategoria(b), "es"));
+
+  if (!nombres.length) {
+    bloqueCategorias.hidden = true;
+    listaCategoriasTarjetas.innerHTML = "";
+    return;
+  }
+
+  const tarjetaCat = (valor, texto, total, activa) => `
+    <button type="button"
+            class="categoria-card${activa ? " activa" : ""}"
+            data-cat-card="${escapar(valor)}"
+            aria-pressed="${activa ? "true" : "false"}">
+      <span class="categoria-card-nombre">${escapar(texto)}</span>
+      <span class="categoria-card-cuenta">${total}</span>
+    </button>`;
+
+  listaCategoriasTarjetas.innerHTML =
+    tarjetaCat("", "Todas", base.length, !filtros.categoria) +
+    nombres
+      .map((nombre) =>
+        tarjetaCat(nombre, nombreCategoria(nombre), cuentas.get(nombre) || 0,
+                   filtros.categoria === nombre)
+      )
+      .join("");
+
+  bloqueCategorias.hidden = false;
+}
+
+// Destacados: solo al entrar, mientras no haya búsqueda ni filtros.
+function dibujarDestacados() {
+
+  if (!bloqueDestacados || !listaDestacados) return;
+
+  const sinFiltros =
+    !filtros.texto.trim() &&
+    !filtros.categoria &&
+    !filtros.seccion &&
+    filtros.min == null &&
+    filtros.max == null;
+
+  const items = sinFiltros
+    ? todos.filter((p) => p.destacado === true).slice(0, 8)
+    : [];
+
+  if (!items.length) {
+    bloqueDestacados.hidden = true;
+    listaDestacados.innerHTML = "";
+    return;
+  }
+
+  bloqueDestacados.hidden = false;
+  listaDestacados.innerHTML = items.map((p) => tarjeta(p.id, p)).join("");
+}
+
+function cambiarSeccion(id) {
+
+  filtros.seccion = filtros.seccion === id ? "" : id;
+  filtros.categoria = "";
+  filtros.texto = "";
+  buscador.value = "";
+  cerrarSugerencias();
+
+  actualizarUrl();
+  aplicar();
+
+  const destino = filtros.seccion ? cabeceraSeccion : bloqueSecciones;
+  if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ------------------------------------------------------------
@@ -308,6 +551,10 @@ function aplicar() {
   dibujar(items);
   actualizarResumen(items.length);
   dibujarChips();
+  dibujarSecciones();
+  dibujarCabeceraSeccion();
+  dibujarTarjetasCategorias();
+  dibujarDestacados();
 
   if (limpiarBusqueda) {
     limpiarBusqueda.hidden = !buscador.value;
@@ -375,7 +622,7 @@ function dibujarSugerencias(texto) {
       <button type="button" class="sugerencia" data-sug-categoria="${escapar(nombre)}">
         <span class="sugerencia-texto">
           <span class="sugerencia-tipo">Categoría</span>
-          ${escapar(nombre)}
+          ${escapar(nombreCategoria(nombre))}
         </span>
         <span class="sugerencia-precio">${total}</span>
       </button>`;
@@ -388,7 +635,7 @@ function dibujarSugerencias(texto) {
           ? `<img src="${escapar(p.imagen)}" alt="" loading="lazy" decoding="async">`
           : `<span class="sugerencia-foto-vacia"></span>`}
         <span class="sugerencia-texto">
-          <span class="sugerencia-tipo">${escapar(p.categoria || "Otros")}</span>
+          <span class="sugerencia-tipo">${escapar(nombreCategoria(p.categoria))}</span>
           ${escapar(p.nombre)}
         </span>
         <span class="sugerencia-precio">${precio(p.precio)}</span>
@@ -436,9 +683,11 @@ function usarSugerencia(indice) {
 
   if (categoria) {
     filtros.categoria = categoria;
+    filtros.seccion = "";
     buscador.value = "";
     filtros.texto = "";
     cerrarSugerencias();
+    actualizarUrl();
     aplicar();
     return;
   }
@@ -457,8 +706,11 @@ function limpiarTodo() {
 
   filtros.texto = "";
   filtros.categoria = "";
+  filtros.seccion = "";
   filtros.min = null;
   filtros.max = null;
+
+  actualizarUrl();
 
   buscador.value = "";
   inputMin.value = "";
@@ -537,6 +789,11 @@ function cerrarDetalle() {
 
 buscador.addEventListener("input", () => {
   filtros.texto = buscador.value;
+  // Buscar siempre recorre toda la tienda, sin quedarse en una sección.
+  if (filtros.seccion) {
+    filtros.seccion = "";
+    actualizarUrl();
+  }
   aplicar();
   dibujarSugerencias(buscador.value);
 });
@@ -657,6 +914,33 @@ chipsCategorias.addEventListener("click", (e) => {
   aplicar();
 });
 
+// --- Secciones ---
+
+bloqueSecciones.addEventListener("click", (e) => {
+
+  const boton = e.target.closest("[data-seccion]");
+  if (!boton) return;
+
+  cambiarSeccion(boton.dataset.seccion);
+});
+
+btnVerTodo.addEventListener("click", () => {
+  cambiarSeccion(filtros.seccion);
+});
+
+// --- Tarjetas de categorías ---
+
+listaCategoriasTarjetas.addEventListener("click", (e) => {
+
+  const boton = e.target.closest("[data-cat-card]");
+  if (!boton) return;
+
+  const valor = boton.dataset.catCard;
+
+  filtros.categoria = filtros.categoria === valor ? "" : valor;
+  aplicar();
+});
+
 // --- Orden ---
 
 selectorOrden.addEventListener("change", () => {
@@ -679,7 +963,7 @@ toggleFiltros.addEventListener("click", () => {
 //  Clic en tarjetas y botones (delegación de eventos)
 // ------------------------------------------------------------
 
-lista.addEventListener("click", (e) => {
+function manejarClicProducto(e) {
 
   const boton = e.target.closest("[data-agregar]");
   if (boton) {
@@ -691,7 +975,10 @@ lista.addEventListener("click", (e) => {
 
   const tarjetaEl = e.target.closest(".producto");
   if (tarjetaEl) abrirDetalle(tarjetaEl.dataset.id);
-});
+}
+
+lista.addEventListener("click", manejarClicProducto);
+listaDestacados.addEventListener("click", manejarClicProducto);
 
 document.getElementById("modal").addEventListener("click", (e) => {
   if (e.target.id === "modal") cerrarDetalle();
@@ -708,6 +995,11 @@ function usarProductos(productos) {
 
 async function cargarDesdeFirestore() {
   const productos = await cargarTodosLosProductos();
+
+  // Si Firestore responde vacío pero ya había productos (por ejemplo,
+  // sin internet), nos quedamos con lo que el cliente ya estaba viendo.
+  if (!productos.length && todos.length) return;
+
   usarProductos(productos);
 }
 
@@ -716,6 +1008,9 @@ async function cargarDesdeFirestore() {
 // ------------------------------------------------------------
 
 async function iniciar() {
+
+  // Sección pedida en la dirección (?seccion=videovigilancia).
+  filtros.seccion = leerSeccionDeUrl();
 
   // 1. Primero lo que ya tengamos guardado (instantáneo)
   const cache = leerCacheProductos();

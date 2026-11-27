@@ -125,10 +125,28 @@
             </div>
 
             <div class="campo">
+              <label for="seccion">Sección de la tienda</label>
+              <select id="seccion">
+                <option value="personalizados">Productos personalizados</option>
+                <option value="videovigilancia">Videovigilancia</option>
+              </select>
+              <small class="mini">Define en qué sección aparece en la tienda.</small>
+            </div>
+
+            <div class="campo">
               <label>
                 <input type="checkbox" id="personalizable" style="width:auto;margin-right:8px">
                 Producto personalizable
               </label>
+            </div>
+
+            <div class="campo">
+              <label>
+                <input type="checkbox" id="destacado" style="width:auto;margin-right:8px">
+                Destacar en la tienda
+              </label>
+              <small class="mini">Aparece en «Productos destacados» al inicio
+                de la tienda.</small>
             </div>
 
             <button type="submit" class="btn btn-ancho">Guardar producto</button>

@@ -6,20 +6,19 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
 
-  <title>Productos Personalizados | Taller Nodo</title>
+  <title>Tienda | Taller Nodo</title>
 
-  <meta name="description" content="Catálogo de productos personalizados de Taller Nodo: automatización, software y proyectos a medida en Guatemala.">
+  <meta name="description" content="Tienda de Taller Nodo: productos personalizados (llaveros, pegatinas, colgantes y accesorios) y videovigilancia para tu casa o negocio en Guatemala.">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_GT">
   <meta property="og:site_name" content="Taller Nodo">
-  <meta property="og:title" content="Productos Personalizados | Taller Nodo">
-  <meta property="og:description" content="Catálogo de productos personalizados de Taller Nodo: automatización, software y proyectos a medida en Guatemala.">
+  <meta property="og:title" content="Tienda | Taller Nodo">
+  <meta property="og:description" content="Productos personalizados y videovigilancia para tu casa o negocio en Guatemala.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Productos Personalizados | Taller Nodo">
-  <meta name="twitter:description" content="Catálogo de productos personalizados de Taller Nodo: automatización, software y proyectos a medida en Guatemala.">
+  <meta name="twitter:title" content="Tienda | Taller Nodo">
+  <meta name="twitter:description" content="Productos personalizados y videovigilancia para tu casa o negocio en Guatemala.">
 
   <!-- Acelera la conexión con Firebase -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -43,7 +42,7 @@
 
       <a href="../index.html" class="barra-marca">
         Taller Nodo
-        <small>Productos Personalizados</small>
+        <small>Tienda</small>
       </a>
 
       <div class="barra-acciones">
@@ -61,10 +60,10 @@
   <!-- ENCABEZADO -->
   <div class="contenedor">
     <div class="pagina-cabecera">
-      <h1>Productos Personalizados</h1>
+      <h1>Tienda</h1>
       <p>
-        Explorá el catálogo. Cada producto puede adaptarse a tus
-        necesidades: escríbenos al finalizar tu pedido y lo personalizamos.
+        Productos personalizados y videovigilancia. Elegí una sección,
+        explorá las categorías y armá tu pedido; al final lo enviamos por WhatsApp.
       </p>
     </div>
   </div>
@@ -90,6 +89,60 @@
         <div id="sugerencias" class="sugerencias" role="listbox" hidden></div>
       </div>
     </div>
+
+    <!-- PRODUCTOS DESTACADOS (se marcan desde el panel) -->
+    <section class="tienda-destacados" id="destacadosTienda" hidden
+             aria-labelledby="tituloDestacados">
+      <div class="tienda-bloque-cabecera">
+        <h2 id="tituloDestacados">Productos destacados</h2>
+        <span class="mini">Elegidos desde el panel</span>
+      </div>
+      <div class="productos" id="listaDestacados"></div>
+    </section>
+
+    <!-- SECCIONES -->
+    <section class="tienda-secciones" id="seccionesTienda"
+             aria-label="Secciones de la tienda">
+      <div class="secciones-grid">
+
+        <button type="button" class="seccion-card"
+                data-seccion="personalizados" aria-pressed="false">
+          <span class="seccion-card-icono" aria-hidden="true">🎨</span>
+          <span class="seccion-card-nombre">Productos personalizados</span>
+          <span class="seccion-card-texto">
+            Llaveros, pegatinas, colgantes y accesorios hechos a tu medida.
+          </span>
+          <span class="seccion-card-cuenta"
+                data-cuenta-seccion="personalizados"></span>
+        </button>
+
+        <button type="button" class="seccion-card"
+                data-seccion="videovigilancia" aria-pressed="false">
+          <span class="seccion-card-icono" aria-hidden="true">📹</span>
+          <span class="seccion-card-nombre">Videovigilancia</span>
+          <span class="seccion-card-texto">
+            Cámaras de seguridad, grabadores e instalación para tu casa o negocio.
+          </span>
+          <span class="seccion-card-cuenta"
+                data-cuenta-seccion="videovigilancia"></span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- CABECERA DE LA SECCIÓN ABIERTA -->
+    <div class="tienda-seccion-cabecera" id="cabeceraSeccion" hidden>
+      <h2 id="tituloSeccion"></h2>
+      <button type="button" class="tienda-enlace" id="verTodoCatalogo">
+        Ver todo el catálogo
+      </button>
+    </div>
+
+    <!-- TARJETAS DE CATEGORÍAS DE LA SECCIÓN -->
+    <section class="tienda-categorias-tarjetas" id="tarjetasCategorias" hidden
+             aria-label="Categorías de la sección">
+      <div class="categorias-grid" id="listaCategoriasTarjetas"></div>
+    </section>
 
     <div class="tienda-layout">
 

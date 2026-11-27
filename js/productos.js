@@ -74,7 +74,9 @@ export async function cargarTodosLosProductos() {
     productos.push(sinCosto(p));
   });
 
-  escribirCacheProductos(productos);
+  // No borres la caché buena si la consulta volvió vacía (sin señal).
+  if (productos.length) escribirCacheProductos(productos);
+
   return productos;
 }
 

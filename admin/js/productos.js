@@ -30,13 +30,10 @@ let productos = [];
 // ------------------------------------------------------------
 
 const CATEGORIAS_BASE = [
-  "Robótica",
-  "Automatización e IoT",
-  "Desarrollo de Software",
-  "Videovigilancia",
-  "Inteligencia Artificial",
-  "Electrónica",
-  "Diseño 3D",
+  "Cámaras",
+  "Grabadores",
+  "Kits de seguridad",
+  "Instalación y asesoría",
   "Otros"
 ];
 
@@ -334,6 +331,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <strong>${escapar(p.nombre)}</strong><br>
           <span class="mini">${escapar(p.categoria || "")}</span>
           ${p.personalizable ? ' <span class="mini">· personalizable</span>' : ""}
+          ${p.destacado ? ' <span class="mini">· ★ destacado</span>' : ""}
         </td>
         <td>${precio(p.precio)}</td>
         <td>${p.precioCosto ? precio(p.precioCosto) : '<span class="mini">—</span>'}</td>
@@ -385,7 +383,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       precioCosto: Number(document.getElementById("precioCosto").value) || 0,
       stock: Number(document.getElementById("stock").value),
       descripcion: document.getElementById("descripcion").value.trim(),
+      // Sección de la tienda: personalizados o videovigilancia.
+      seccion: document.getElementById("seccion").value,
       personalizable: document.getElementById("personalizable").checked,
+      // Sale en «Productos destacados» de la tienda.
+      destacado: document.getElementById("destacado").checked,
       imagen: vista.src || ""
     };
 
@@ -421,7 +423,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("precioCosto").value = p.precioCosto || 0;
     document.getElementById("stock").value = p.stock || 0;
     document.getElementById("descripcion").value = p.descripcion || "";
+    document.getElementById("seccion").value =
+      p.seccion === "videovigilancia" ? "videovigilancia" : "personalizados";
     document.getElementById("personalizable").checked = !!p.personalizable;
+    document.getElementById("destacado").checked = !!p.destacado;
 
     if (p.imagen) {
       vista.src = p.imagen;
