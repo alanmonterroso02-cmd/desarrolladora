@@ -744,9 +744,12 @@ function abrirDetalle(id) {
   const modal = document.getElementById("modal");
   const contenido = document.getElementById("modalContenido");
 
+  // Usa imagenDetalle (4:3) si existe, si no la imagen cuadrada (1:1)
+  const imgDetalle = p.imagenDetalle || p.imagen || "";
+
   contenido.innerHTML = `
     <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">&times;</button>
-    <img class="modal-imagen" src="${escapar(p.imagen || "")}"
+    <img class="modal-imagen" src="${escapar(imgDetalle)}"
          alt="${escapar(p.nombre)}" loading="lazy" decoding="async">
     <h3>${escapar(p.nombre)}</h3>
     <p class="modal-precio">${precio(p.precio)}</p>

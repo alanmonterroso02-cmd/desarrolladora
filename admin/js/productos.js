@@ -220,13 +220,69 @@ function abrirEliminar(nombre) {
 
 // ------------------------------------------------------------
 //  Comprimir imagen antes de guardarla (Firestore limita ~1 MB)
+//  Devuelve { cuadrada: dataURL, detalle: dataURL }
 // ------------------------------------------------------------
 
 const ANCHO_MAXIMO = 900;
 const CALIDAD = 0.7;
 const LIMITE_BYTES = 700000;
 
-function comprimirImagen(archivo) {
+function recortarYComprimir(img, proporcion, maxAncho) {
+
+  return new Promise((resolve) => {
+
+    const { width: w, height: h } = img;
+    const objetivo = proporcion === "1:1" ? 1 : 4 / 3;
+
+    let sx, sy, sw, sh;
+
+    if (w / h > objetivo) {
+      // Imagen más ancha: recortar laterales
+      sh = h;
+      sw = Math.round(h * objetivo);
+      sx = Math.round((w - sw) / 2);
+      sy = 0;
+    } else {
+      // Imagen más alta: recortar arriba/abajo
+      sw = w;
+      sh = Math.round(w / objetivo);
+      sx = 0;
+      sy = Math.round((h - sh) / 2);
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = sw;
+    canvas.height = sh;
+    canvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    // Redimensionar si pasa del ancho máximo
+    let anchoFinal = sw;
+    let altoFinal = sh;
+    if (anchoFinal > maxAncho) {
+      altoFinal = Math.round(altoFinal * (maxAncho / anchoFinal));
+      anchoFinal = maxAncho;
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = anchoFinal;
+      canvas2.height = altoFinal;
+      canvas2.getContext("2d").drawImage(canvas, 0, 0, anchoFinal, altoFinal);
+      canvas.width = anchoFinal;
+      canvas.height = altoFinal;
+      canvas.getContext("2d").drawImage(canvas2, 0, 0);
+    }
+
+    let calidad = CALIDAD;
+    let dataURL = canvas.toDataURL("image/jpeg", calidad);
+
+    while (dataURL.length > LIMITE_BYTES && calidad > 0.3) {
+      calidad -= 0.1;
+      dataURL = canvas.toDataURL("image/jpeg", calidad);
+    }
+
+    resolve(dataURL);
+  });
+}
+
+async function procesarImagen(archivo) {
 
   return new Promise((resolve, reject) => {
 
@@ -236,30 +292,17 @@ function comprimirImagen(archivo) {
 
       const img = new Image();
 
-      img.onload = () => {
+      img.onload = async () => {
 
-        let ancho = img.width;
-        let alto = img.height;
-
-        if (ancho > ANCHO_MAXIMO) {
-          alto = Math.round(alto * (ANCHO_MAXIMO / ancho));
-          ancho = ANCHO_MAXIMO;
+        try {
+          const [cuadrada, detalle] = await Promise.all([
+            recortarYComprimir(img, "1:1", 600),   // 600×600 para tarjetas
+            recortarYComprimir(img, "4:3", 900)    // 900×675 para detalle/modal
+          ]);
+          resolve({ cuadrada, detalle, nombre: archivo.name });
+        } catch (err) {
+          reject(err);
         }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = ancho;
-        canvas.height = alto;
-        canvas.getContext("2d").drawImage(img, 0, 0, ancho, alto);
-
-        let calidad = CALIDAD;
-        let resultado = canvas.toDataURL("image/jpeg", calidad);
-
-        while (resultado.length > LIMITE_BYTES && calidad > 0.3) {
-          calidad -= 0.1;
-          resultado = canvas.toDataURL("image/jpeg", calidad);
-        }
-
-        resolve(resultado);
       };
 
       img.onerror = reject;
@@ -286,6 +329,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const tabla = document.getElementById("listaProductos");
   const inputImagen = document.getElementById("imagen");
   const vista = document.getElementById("vistaImagen");
+  const galeria = document.getElementById("galeriaPrevia");
+  const ayudaImagen = document.getElementById("ayudaImagen");
   const buscador = document.getElementById("buscarProducto");
   const btnCancelar = document.getElementById("btnCancelar");
   const tituloForm = document.getElementById("tituloForm");
@@ -298,20 +343,77 @@ document.addEventListener("DOMContentLoaded", async () => {
   const inputCategoriaProducto = document.getElementById("categoria");
   const gestorCategorias = document.getElementById("gestorCategorias");
 
-  // ---------- Vista previa de la imagen ----------
+  // ---------- Vista previa de la imagen (múltiple) ----------
+
+  let imagenesProcesadas = []; // [{ cuadrada, detalle, nombre, archivo }]
 
   inputImagen.addEventListener("change", async () => {
 
-    const archivo = inputImagen.files[0];
-    if (!archivo) return;
-
-    try {
-      vista.src = await comprimirImagen(archivo);
-      vista.style.display = "block";
-    } catch (error) {
-      console.error(error);
-      aviso("No se pudo procesar esa imagen", "error");
+    const archivos = [...inputImagen.files];
+    if (!archivos.length) {
+      imagenesProcesadas = [];
+      actualizarGaleria();
+      return;
     }
+
+    // Procesar cada archivo
+    imagenesProcesadas = [];
+    galeria.hidden = false;
+    galeria.innerHTML = '<div class="mini" style="grid-column:1/-1;text-align:center">Procesando imágenes…</div>';
+
+    for (const archivo of archivos) {
+      try {
+        const r = await procesarImagen(archivo);
+        imagenesProcesadas.push({ ...r, archivo });
+      } catch (error) {
+        console.error(error);
+        aviso(`No se pudo procesar ${archivo.name}`, "error");
+      }
+    }
+
+    actualizarGaleria();
+  });
+
+  function actualizarGaleria() {
+
+    if (!imagenesProcesadas.length) {
+      galeria.hidden = true;
+      galeria.innerHTML = "";
+      vista.hidden = true;
+      vista.removeAttribute("src");
+      ayudaImagen.hidden = false;
+      return;
+    }
+
+    galeria.hidden = false;
+    galeria.innerHTML = imagenesProcesadas.map((img, i) => `
+      <div class="galeria-item" data-idx="${i}">
+        <img src="${img.cuadrada}" alt="${escapar(img.nombre)}" loading="lazy">
+        <button type="button" class="quitar" aria-label="Quitar" data-idx="${i}">&times;</button>
+      </div>
+    `).join("");
+
+    // Si hay solo una, también mostrar la vista grande
+    if (imagenesProcesadas.length === 1) {
+      vista.src = imagenesProcesadas[0].cuadrada;
+      vista.hidden = false;
+    } else {
+      vista.hidden = true;
+      vista.removeAttribute("src");
+    }
+
+    ayudaImagen.hidden = true;
+  }
+
+  // Quitar imagen de la galería
+  galeria.addEventListener("click", (e) => {
+
+    const btn = e.target.closest(".quitar");
+    if (!btn) return;
+
+    const idx = Number(btn.dataset.idx);
+    imagenesProcesadas.splice(idx, 1);
+    actualizarGaleria();
   });
 
   // ---------- Cargar y mostrar ----------
@@ -418,34 +520,81 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     e.preventDefault();
 
-    const producto = {
+    const datosBase = {
       nombre: document.getElementById("nombre").value.trim(),
-      // Categoría libre: se guarda tal cual se escriba; si queda vacía
-      // se usa "Otros" para que el producto no se pierda del catálogo.
       categoria:
         document.getElementById("categoria").value.trim() || "Otros",
       precio: Number(document.getElementById("precio").value),
-      // Precio de costo: lo que te cuesta hacerlo. Es solo para el
-      // panel (inventario); el cliente nunca lo ve.
       precioCosto: Number(document.getElementById("precioCosto").value) || 0,
       stock: Number(document.getElementById("stock").value),
       descripcion: document.getElementById("descripcion").value.trim(),
-      // Sección de la tienda: personalizados o videovigilancia.
       seccion: document.getElementById("seccion").value,
       personalizable: document.getElementById("personalizable").checked,
-      // Sale en «Productos destacados» de la tienda.
-      destacado: document.getElementById("destacado").checked,
-      imagen: vista.src || ""
+      destacado: document.getElementById("destacado").checked
     };
+
+    // Validaciones
+    if (!datosBase.nombre) {
+      aviso("Escribí un nombre", "error");
+      return;
+    }
+    if (isNaN(datosBase.precio) || datosBase.precio < 0) {
+      aviso("Precio inválido", "error");
+      return;
+    }
+    if (isNaN(datosBase.stock) || datosBase.stock < 0) {
+      aviso("Stock inválido", "error");
+      return;
+    }
 
     try {
 
       if (editando) {
-        await updateDoc(doc(db, "productos", editando), producto);
+        // Edición: solo una imagen (la que esté en vista.src o la primera de la galería)
+        let imagenFinal = vista.src || "";
+        let imagenDetalleFinal = "";
+        if (!imagenFinal && imagenesProcesadas.length) {
+          imagenFinal = imagenesProcesadas[0].cuadrada;
+          imagenDetalleFinal = imagenesProcesadas[0].detalle;
+        }
+        await updateDoc(doc(db, "productos", editando), {
+          ...datosBase,
+          imagen: imagenFinal,
+          imagenDetalle: imagenDetalleFinal
+        });
         aviso("Producto actualizado");
       } else {
-        await addDoc(collection(db, "productos"), producto);
-        aviso("Producto guardado");
+        // Creación: si hay varias imágenes, crear un producto por cada una
+        if (imagenesProcesadas.length > 1) {
+          const lote = writeBatch();
+          imagenesProcesadas.forEach((img, i) => {
+            const ref = doc(collection(db, "productos"));
+            lote.set(ref, {
+              ...datosBase,
+              nombre: imagenesProcesadas.length > 1
+                ? `${datosBase.nombre} ${i + 1}`
+                : datosBase.nombre,
+              imagen: img.cuadrada,
+              imagenDetalle: img.detalle
+            });
+          });
+          await lote.commit();
+          aviso(`${imagenesProcesadas.length} productos creados`);
+        } else if (imagenesProcesadas.length === 1) {
+          await addDoc(collection(db, "productos"), {
+            ...datosBase,
+            imagen: imagenesProcesadas[0].cuadrada,
+            imagenDetalle: imagenesProcesadas[0].detalle
+          });
+          aviso("Producto guardado");
+        } else {
+          // Sin imagen
+          await addDoc(collection(db, "productos"), {
+            ...datosBase,
+            imagen: ""
+          });
+          aviso("Producto guardado (sin imagen)");
+        }
       }
 
       resetear();
@@ -475,9 +624,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("personalizable").checked = !!p.personalizable;
     document.getElementById("destacado").checked = !!p.destacado;
 
+    // En edición, cargamos la imagen existente en la galería
     if (p.imagen) {
-      vista.src = p.imagen;
-      vista.style.display = "block";
+      imagenesProcesadas = [{
+        cuadrada: p.imagen,
+        detalle: p.imagen,
+        nombre: "imagen-actual.jpg",
+        archivo: null
+      }];
+      actualizarGaleria();
+    } else {
+      imagenesProcesadas = [];
+      actualizarGaleria();
     }
 
     editando = id;
@@ -521,8 +679,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function resetear() {
     formulario.reset();
-    vista.style.display = "none";
+    vista.hidden = true;
     vista.removeAttribute("src");
+    imagenesProcesadas = [];
+    actualizarGaleria();
     editando = null;
     tituloForm.textContent = "Nuevo producto";
     btnCancelar.style.display = "none";

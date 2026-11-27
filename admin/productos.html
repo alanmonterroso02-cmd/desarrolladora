@@ -70,9 +70,15 @@
           <form id="productoForm">
 
             <div class="campo">
-              <label for="imagen">Imagen (se comprime automáticamente)</label>
-              <input type="file" id="imagen" accept="image/*">
-              <img id="vistaImagen" class="vista-imagen" alt="Vista previa">
+              <label for="imagen">Imagen(es) — podés subir varias a la vez</label>
+              <input type="file" id="imagen" accept="image/*" multiple>
+              <div id="galeriaPrevia" class="galeria-previa" hidden></div>
+              <img id="vistaImagen" class="vista-imagen" alt="Vista previa" hidden>
+              <p class="mini" id="ayudaImagen">
+                Seleccioná una o varias fotos. Se recortan a <strong>1:1 (cuadrado)</strong>
+                para las tarjetas de la tienda y a <strong>4:3</strong> para el detalle.
+                Si subís varias, se crea un producto por foto con los mismos datos del formulario.
+              </p>
             </div>
 
             <div class="campo">
