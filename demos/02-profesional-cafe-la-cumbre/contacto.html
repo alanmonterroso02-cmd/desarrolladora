@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Café La Cumbre</title>
+  <meta name="description" content="Contactá a Café La Cumbre: dirección en la zona 1, horario, teléfono, correo y formulario de contacto con validación. Escribinos para reservas o pedidos.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café La Cumbre">
+  <meta property="og:title" content="Contacto | Café La Cumbre">
+  <meta property="og:description" content="Visitanos en 5a avenida 12-30, zona 1, Ciudad de Guatemala. Escribinos por WhatsApp o por el formulario.">
+  <meta property="og:url" content="https://cafelacumbre.example.com/contacto.html">
+  <meta property="og:image" content="https://cafelacumbre.example.com/img/og-cafe.svg">
+  <meta property="og:locale" content="es_GT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="contenedor header-inner">
+      <a class="marca" href="index.html" aria-label="Café La Cumbre, ir al inicio">
+        <span class="marca-icono" aria-hidden="true">☕</span>
+        <span class="marca-texto"><strong>Café La Cumbre</strong><small>Café &amp; panadería artesanal</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle-barras" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only menu-toggle-texto">Abrir menú</span>
+      </button>
+      <nav class="nav-principal" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="pasteles.html">Pasteles</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+        <a class="btn btn-oliva nav-cta" href="pasteles.html">Encargá tu pastel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="titulo-principal">
+      <div class="contenedor">
+        <ol class="migas">
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Contacto</li>
+        </ol>
+        <p class="eyebrow">Contacto</p>
+        <h1 id="titulo-principal">Conversemos con café de por medio</h1>
+        <p>Para reservas, pedidos especiales o simplemente para saber si hoy hay pan de cardamomo. Respondemos en horario de atención.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-formulario">
+      <div class="contenedor contacto-grid">
+        <div>
+          <p class="eyebrow">Visitanos</p>
+          <h2 id="titulo-formulario">Estamos a la vuelta del parque</h2>
+          <p class="intro">Un local pequeño con mesa larga, barra de café y terraza para mascotas. Si venís en grupo, avisanos para apartar espacio.</p>
+
+          <ul class="contacto-datos">
+            <li>
+              <span class="icono" aria-hidden="true">📍</span>
+              <div><strong>Dirección</strong><span>5a avenida 12-30, zona 1<br>Ciudad de Guatemala</span></div>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true">🕗</span>
+              <div><strong>Horario</strong><span>Lunes a sábado: 7:00–19:00<br>Domingo: 8:00–14:00</span></div>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true">📞</span>
+              <div><strong>Teléfono y WhatsApp</strong><a href="tel:+50200000000">+502 0000 0000</a></div>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true">✉️</span>
+              <div><strong>Correo</strong><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></div>
+            </li>
+          </ul>
+
+          <div class="footer-redes" style="margin-top: 1.4rem;">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Café La Cumbre (demostración)" style="border-color: rgba(59,42,33,.25); color: var(--cafe);">f</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Café La Cumbre (demostración)" style="border-color: rgba(59,42,33,.25); color: var(--cafe);">◎</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Café La Cumbre (demostración)" style="border-color: rgba(59,42,33,.25); color: var(--cafe);">♪</a>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h2 style="font-size: 1.7rem;">Escribinos</h2>
+          <p style="font-size: 0.9rem;">Los campos con * son obligatorios. Este formulario es una demostración: el mensaje no se envía a ningún servidor.</p>
+
+          <form class="form-grid" id="form-contacto" novalidate>
+            <div class="campo">
+              <label for="contacto-nombre">Nombre completo *</label>
+              <input type="text" id="contacto-nombre" name="nombre" autocomplete="name" required aria-describedby="contacto-nombre-error">
+              <p class="campo-error" id="contacto-nombre-error"></p>
+            </div>
+
+            <div class="campo">
+              <label for="contacto-correo">Correo electrónico *</label>
+              <input type="email" id="contacto-correo" name="correo" autocomplete="email" required aria-describedby="contacto-correo-error">
+              <p class="campo-error" id="contacto-correo-error"></p>
+            </div>
+
+            <div class="campo">
+              <label for="contacto-telefono">Teléfono <span class="opcional">(opcional)</span></label>
+              <input type="tel" id="contacto-telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="+502 0000 0000" aria-describedby="contacto-telefono-error">
+              <p class="campo-error" id="contacto-telefono-error"></p>
+            </div>
+
+            <div class="campo">
+              <label for="contacto-asunto">Asunto *</label>
+              <select id="contacto-asunto" name="asunto" required aria-describedby="contacto-asunto-error">
+                <option value="">Elegí un asunto</option>
+                <option value="Reserva de mesa">Reserva de mesa</option>
+                <option value="Pedido especial">Pedido especial</option>
+                <option value="Evento o grupo">Evento o grupo</option>
+                <option value="Consulta general">Consulta general</option>
+              </select>
+              <p class="campo-error" id="contacto-asunto-error"></p>
+            </div>
+
+            <div class="campo campo-completo">
+              <label for="contacto-mensaje">Mensaje *</label>
+              <textarea id="contacto-mensaje" name="mensaje" required minlength="10" maxlength="600" placeholder="Contanos en qué te podemos ayudar…" aria-describedby="contacto-mensaje-error contacto-mensaje-ayuda"></textarea>
+              <p class="form-ayuda" id="contacto-mensaje-ayuda">Entre 10 y 600 caracteres.</p>
+              <p class="campo-error" id="contacto-mensaje-error"></p>
+            </div>
+
+            <div class="form-acciones campo-completo">
+              <button class="btn btn-cafe" type="submit">Enviar mensaje</button>
+              <a class="btn btn-whatsapp" href="https://wa.me/50200000000?text=Hola%20Caf%C3%A9%20La%20Cumbre%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">Prefiero WhatsApp</a>
+            </div>
+          </form>
+
+          <div class="mensaje-exito" id="exito-contacto" role="status" aria-live="polite" tabindex="-1" hidden>
+            <h3 id="exito-contacto-titulo">¡Mensaje recibido!</h3>
+            <p>Gracias, <strong id="exito-contacto-nombre"></strong>. En una web real te responderíamos al correo <strong id="exito-contacto-correo"></strong> dentro de las próximas 24 horas hábiles.</p>
+            <p class="form-ayuda">Demo: no se envió ningún correo.</p>
+            <button class="btn btn-contorno" type="button" id="reiniciar-contacto">Escribir otro mensaje</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-crema" aria-labelledby="titulo-mapa">
+      <div class="contenedor">
+        <div class="section-head">
+          <p class="eyebrow">Cómo llegar</p>
+          <h2 id="titulo-mapa">En el corazón del Centro Histórico</h2>
+          <p class="intro">Estamos a dos cuadras del parque central. Hay parqueo público a media cuadra y paradas de transporte sobre la 5a avenida.</p>
+        </div>
+        <iframe
+          class="mapa-embed"
+          title="Mapa de Google con la ubicación de Café La Cumbre en la zona 1, Ciudad de Guatemala"
+          src="https://www.google.com/maps?q=5a%20avenida%2012-30%20zona%201%20Guatemala&output=embed"
+          width="600" height="380" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-marca" href="index.html"><span aria-hidden="true">☕</span> Café La Cumbre</a>
+          <p>Café de especialidad, panadería artesanal y pasteles por encargo en el Centro Histórico de la Ciudad de Guatemala.</p>
+          <div class="footer-redes">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Café La Cumbre (demostración)">f</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Café La Cumbre (demostración)">◎</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Café La Cumbre (demostración)">♪</a>
+            <a href="https://wa.me/50200000000?text=Hola%20Caf%C3%A9%20La%20Cumbre." target="_blank" rel="noopener" aria-label="WhatsApp de Café La Cumbre (demostración)">✆</a>
+          </div>
+        </div>
+        <div>
+          <h3>Explorar</h3>
+          <ul class="footer-enlaces">
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="pasteles.html">Pasteles por encargo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visitanos</h3>
+          <ul class="footer-contacto">
+            <li>5a avenida 12-30, zona 1<br>Ciudad de Guatemala</li>
+            <li><a href="tel:+50200000000">+502 0000 0000</a></li>
+            <li><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></li>
+            <li>Lun–Sáb 7:00–19:00<br>Dom 8:00–14:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-mapa">
+        <iframe title="Mapa de ubicación de Café La Cumbre, zona 1, Ciudad de Guatemala" src="https://www.google.com/maps?q=5a%20avenida%2012-30%20zona%201%20Guatemala&output=embed" width="600" height="190" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="footer-legal">
+        <p>© <span class="anio">2026</span> Café La Cumbre. Todos los datos son ficticios.</p>
+        <p class="demo-leyenda">Demo ilustrativo – Paquete Profesional</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-flotante" href="https://wa.me/50200000000?text=Hola%20Caf%C3%A9%20La%20Cumbre%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir a Café La Cumbre por WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 29l6.8-1.8A12.7 12.7 0 1 0 16 3.2Zm0 23a10.2 10.2 0 0 1-5.2-1.4l-.4-.2-4 1 1.1-3.9-.3-.4A10.2 10.2 0 1 1 16 26.2Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6 0-.2 0-.4-.1-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+    <span class="wa-texto">WhatsApp</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" role="img" aria-label="Sofía">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3dfce"/>
+      <stop offset="1" stop-color="#c68d63"/>
+    </linearGradient>
+    <pattern id="trama" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#6d452c" opacity=".13"/>
+      <path d="M24 24h10M29 19v10" stroke="#6d452c" stroke-opacity=".1" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="420" height="420" fill="url(#fondo)"/>
+  <rect width="420" height="420" fill="url(#trama)"/>
+  <circle cx="361.2" cy="58.800000000000004" r="100.8" fill="#fffaf0" opacity=".2"/>
+  <circle cx="50.4" cy="369.6" r="126" fill="#6d452c" opacity=".14"/>
+  <path d="M0 310.8 Q 134.4 260.4 252 327.6 T 420 294 V 420 H 0 Z" fill="#6d452c" opacity=".18"/>
+  <g text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">
+    <text x="210" y="248.42000000000002" font-size="113">👨‍🍳</text>
+    <text x="210" y="370" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#2e2119">Sofía</text>
+    <text x="210" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="2.5" fill="#4f3a2a">PASTELERÍA</text>
+  </g>
+  <rect x="16" y="16" width="388" height="388" rx="26" fill="none" stroke="#fffaf0" stroke-opacity=".4" stroke-width="3"/>
+</svg>

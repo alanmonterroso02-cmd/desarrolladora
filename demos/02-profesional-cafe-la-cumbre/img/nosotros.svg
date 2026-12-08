@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Nuestra cocina">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e6d2"/>
+      <stop offset="1" stop-color="#9a7850"/>
+    </linearGradient>
+    <pattern id="trama" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#4b3828" opacity=".13"/>
+      <path d="M24 24h10M29 19v10" stroke="#4b3828" stroke-opacity=".1" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="url(#fondo)"/>
+  <rect width="640" height="480" fill="url(#trama)"/>
+  <circle cx="550.4" cy="67.2" r="153.6" fill="#fffaf0" opacity=".2"/>
+  <circle cx="76.8" cy="422.4" r="192" fill="#4b3828" opacity=".14"/>
+  <path d="M0 355.2 Q 204.8 297.6 384 374.40000000000003 T 640 336 V 480 H 0 Z" fill="#4b3828" opacity=".18"/>
+  <g text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">
+    <text x="320" y="284.2" font-size="130">👩‍🍳</text>
+    <text x="320" y="422" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#2e2119">Nuestra cocina</text>
+    <text x="320" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2.5" fill="#4f3a2a">PAN DE MADRUGADA</text>
+  </g>
+  <rect x="16" y="16" width="608" height="448" rx="26" fill="none" stroke="#fffaf0" stroke-opacity=".4" stroke-width="3"/>
+</svg>

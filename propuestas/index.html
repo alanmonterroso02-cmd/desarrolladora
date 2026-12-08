@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#c2542d">
+
+  <title>Catálogo de pedidos | Propuesta</title>
+
+  <meta name="description" content="Catálogo en línea con pedidos por WhatsApp: peluches, belleza, cocina, tecnología y hogar.">
+
+  <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+  <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-inner">
+
+      <a class="marca" href="#inicio">
+        <span class="marca-icono" aria-hidden="true">🛍️</span>
+        <span class="marca-texto">
+          <span class="marca-nombre" data-negocio>Nombre del emprendimiento</span>
+          <span class="marca-lema">Pedidos por WhatsApp</span>
+        </span>
+      </a>
+
+      <button class="btn-carrito" id="btnCarrito" type="button"
+              aria-haspopup="dialog" aria-controls="panelCarrito">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M7 4a1 1 0 0 1 1 1v1h8V5a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a1 1 0 0 1 1-1Zm11 5H6v9h12V9Z"/>
+        </svg>
+        <span class="btn-carrito-texto">Mi pedido</span>
+        <span class="contador" id="contadorCarrito" aria-hidden="true">0</span>
+        <span class="solo-lectores" id="estadoCarrito" role="status" aria-live="polite"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ===== Portada ===== -->
+    <section class="heroe">
+      <div class="contenedor heroe-inner">
+
+        <div class="heroe-texto">
+          <p class="etiqueta">Catálogo en línea</p>
+          <h1>Elegí lo que te gusta y <span>armá tu pedido</span></h1>
+          <p class="heroe-bajada">
+            Peluches, planchas para el pelo, cafeteras, termos, relojes
+            inteligentes y más. Agregá productos al carrito y enviá el
+            pedido por WhatsApp en un par de minutos.
+          </p>
+
+          <div class="heroe-acciones">
+            <a class="btn btn-primario" href="#catalogo">Ver el catálogo</a>
+            <a class="btn btn-suave" id="btnWhatsAppGeneral" href="#"
+               target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </div>
+
+          <ul class="heroe-datos">
+            <li>✅ Precios en quetzales</li>
+            <li>🚚 Entrega a domicilio</li>
+            <li>💬 Pedido directo por WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="heroe-tarjeta" aria-hidden="true">
+          <div class="heroe-globo heroe-globo-1">🧸</div>
+          <div class="heroe-globo heroe-globo-2">☕</div>
+          <div class="heroe-globo heroe-globo-3">⌚</div>
+          <div class="heroe-globo heroe-globo-4">💇‍♀️</div>
+          <div class="heroe-centro">
+            <span>🛍️</span>
+            <p>Todo en un solo lugar</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Catálogo ===== -->
+    <section class="seccion" id="catalogo">
+      <div class="contenedor">
+
+        <div class="seccion-cabecera">
+          <div>
+            <h2>Productos disponibles</h2>
+            <p>Precios de referencia. Consultá por colores y modelos disponibles.</p>
+          </div>
+        </div>
+
+        <div class="barra-filtros">
+
+          <label class="buscador">
+            <span class="solo-lectores">Buscar producto</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M10 4a6 6 0 1 0 3.47 10.9l4.32 4.31a1 1 0 0 0 1.42-1.42l-4.32-4.31A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/>
+            </svg>
+            <input type="search" id="buscar" placeholder="Buscar: peluche, termo, reloj…"
+                   autocomplete="off" inputmode="search">
+          </label>
+
+          <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+
+        </div>
+
+        <p class="resultado" id="resultado" role="status" aria-live="polite"></p>
+
+        <div class="rejilla" id="rejilla"></div>
+
+        <div class="sin-resultados" id="sinResultados" hidden>
+          <p class="sin-resultados-icono" aria-hidden="true">🔍</p>
+          <h3>No encontramos ese producto</h3>
+          <p>Probá con otra palabra o mirá todas las categorías.</p>
+          <button class="btn btn-primario" type="button" id="btnLimpiar">Ver todo el catálogo</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Cómo pedir ===== -->
+    <section class="seccion como-pedir">
+      <div class="contenedor">
+        <div class="seccion-cabecera centrada">
+          <div>
+            <h2>Pedir es así de simple</h2>
+            <p>Sin registros ni tarjetas. Todo se coordina por WhatsApp.</p>
+          </div>
+        </div>
+
+        <ol class="pasos">
+          <li>
+            <span class="paso-numero">1</span>
+            <h3>Elegí tus productos</h3>
+            <p>Agregalos al carrito con la cantidad que necesitás.</p>
+          </li>
+          <li>
+            <span class="paso-numero">2</span>
+            <h3>Completá tus datos</h3>
+            <p>Nombre, teléfono y si lo retirás o te lo llevamos.</p>
+          </li>
+          <li>
+            <span class="paso-numero">3</span>
+            <h3>Enviá el pedido</h3>
+            <p>Se abre WhatsApp con el resumen listo para enviar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Pie ===== -->
+  <footer class="pie">
+    <div class="contenedor pie-inner">
+      <div>
+        <p class="pie-marca" data-negocio>Nombre del emprendimiento</p>
+        <p class="pie-texto">Catálogo de pedidos en línea · Guatemala</p>
+      </div>
+      <div class="pie-derecha">
+        <a href="#" id="btnWhatsAppPie" target="_blank" rel="noopener">WhatsApp</a>
+        <p class="pie-nota">Propuesta de Taller Nodo · datos por confirmar</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Carrito ===== -->
+  <div class="fondo" id="fondo" aria-hidden="true"></div>
+
+  <aside class="panel" id="panelCarrito" role="dialog" aria-modal="true"
+         aria-labelledby="tituloCarrito" aria-hidden="true">
+
+    <div class="panel-cabecera">
+      <h2 id="tituloCarrito">Tu pedido</h2>
+      <button class="btn-cerrar" id="btnCerrar" type="button" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6 6.4 5Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-cuerpo" id="panelCuerpo">
+
+      <div class="carrito-vacio" id="carritoVacio">
+        <p class="carrito-vacio-icono" aria-hidden="true">🛒</p>
+        <h3>Tu carrito está vacío</h3>
+        <p>Agregá productos del catálogo para armar tu pedido.</p>
+        <button class="btn btn-primario" type="button" id="btnVerProductos">Ver productos</button>
+      </div>
+
+      <div id="contenidoPedido" hidden>
+
+        <ul class="items" id="itemsCarrito"></ul>
+
+        <div class="datos">
+
+          <fieldset class="entrega">
+            <legend>¿Cómo lo querés recibir?</legend>
+
+            <label class="opcion">
+              <input type="radio" name="entrega" value="retiro" checked>
+              <span class="opcion-texto">
+                <strong>Retiro</strong>
+                <small>Sin costo · coordinamos el punto</small>
+              </span>
+            </label>
+
+            <label class="opcion">
+              <input type="radio" name="entrega" value="domicilio">
+              <span class="opcion-texto">
+                <strong>Entrega a domicilio</strong>
+                <small id="textoEnvio">Q25 · en el área metropolitana</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <label class="campo">
+            <span>Tu nombre</span>
+            <input type="text" id="nombre" name="nombre" autocomplete="name"
+                   placeholder="Ej. María López" required>
+          </label>
+
+          <label class="campo">
+            <span>Teléfono o WhatsApp</span>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel"
+                   inputmode="tel" placeholder="Ej. 5555 5555">
+          </label>
+
+          <label class="campo">
+            <span>Nota para el pedido <em>(opcional)</em></span>
+            <textarea id="nota" name="nota" rows="2"
+                      placeholder="Colores, tallas, dirección, horario…"></textarea>
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="panel-pie" id="panelPie" hidden>
+      <div class="fila"><span>Subtotal</span><span id="subtotal">Q0</span></div>
+      <div class="fila"><span>Entrega</span><span id="envio">Q0</span></div>
+      <div class="fila total"><span>Total</span><span id="total">Q0</span></div>
+
+      <button class="btn btn-primario btn-ancho" id="btnPedido" type="button">
+        Enviar pedido por WhatsApp
+      </button>
+
+      <p class="nota-pie">
+        No se cobra nada en línea. El pedido se confirma por WhatsApp.
+      </p>
+    </div>
+
+  </aside>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="catalogo.js"></script>
+
+</body>
+
+</html>

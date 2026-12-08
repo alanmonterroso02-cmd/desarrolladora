@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800" role="img" aria-label="Artesanías Maya">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b5c76"/>
+      <stop offset="1" stop-color="#a94b32"/>
+    </linearGradient>
+    <pattern id="tejido" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 24 24 0l24 24-24 24z" fill="none" stroke="#fbf3e4" stroke-opacity=".16" stroke-width="2"/>
+      <circle cx="24" cy="24" r="3" fill="#f0c57a" opacity=".35"/>
+    </pattern>
+    <pattern id="franja" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36 18 0l18 36z" fill="#f0c57a" opacity=".42"/>
+      <path d="M0 0h36v4H0z" fill="#fbf3e4" opacity=".28"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="800" fill="url(#fondo)"/>
+  <rect width="720" height="800" fill="url(#tejido)"/>
+  <rect x="0" y="88" width="720" height="18" fill="url(#franja)"/>
+  <rect x="0" y="694" width="720" height="18" fill="url(#franja)"/>
+  <circle cx="604.8" cy="176" r="144" fill="#fbf3e4" opacity=".13"/>
+  <circle cx="100.80000000000001" cy="656" r="172.79999999999998" fill="#f0c57a" opacity=".13"/>
+  <g text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">
+    <text x="360" y="457.4" font-size="205">🧵</text>
+    <text x="360" y="688" font-family="Georgia, serif" font-size="43" font-weight="bold" fill="#fbf3e4">Artesanías Maya</text>
+    <text x="360" y="732" font-family="Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="2.5" fill="#f0c57a">HECHO A MANO EN GUATEMALA</text>
+  </g>
+  <rect x="18" y="18" width="684" height="764" fill="none" stroke="#fbf3e4" stroke-opacity=".35" stroke-width="2"/>
+</svg>

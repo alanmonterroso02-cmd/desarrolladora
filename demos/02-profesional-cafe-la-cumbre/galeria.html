@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería | Café La Cumbre</title>
+  <meta name="description" content="Galería de Café La Cumbre: café recién preparado, pan artesanal, pasteles y el espacio del Centro Histórico de Guatemala. Vista ampliada con flechas y teclado.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café La Cumbre">
+  <meta property="og:title" content="Galería | Café La Cumbre">
+  <meta property="og:description" content="Nueve fotos de café, pan, pasteles y el ambiente de Café La Cumbre.">
+  <meta property="og:url" content="https://cafelacumbre.example.com/galeria.html">
+  <meta property="og:image" content="https://cafelacumbre.example.com/img/og-cafe.svg">
+  <meta property="og:locale" content="es_GT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="contenedor header-inner">
+      <a class="marca" href="index.html" aria-label="Café La Cumbre, ir al inicio">
+        <span class="marca-icono" aria-hidden="true">☕</span>
+        <span class="marca-texto"><strong>Café La Cumbre</strong><small>Café &amp; panadería artesanal</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle-barras" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only menu-toggle-texto">Abrir menú</span>
+      </button>
+      <nav class="nav-principal" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="galeria.html" aria-current="page">Galería</a></li>
+          <li><a href="pasteles.html">Pasteles</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-oliva nav-cta" href="pasteles.html">Encargá tu pastel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="titulo-principal">
+      <div class="contenedor">
+        <ol class="migas">
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Galería</li>
+        </ol>
+        <p class="eyebrow">Galería completa</p>
+        <h1 id="titulo-principal">Nueve razones para quedarse</h1>
+        <p>Hacé clic en cualquier foto para verla en grande. Podés navegar con las flechas del teclado, cerrar con <kbd>Esc</kbd> y volver a la foto anterior.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-galeria">
+      <div class="contenedor">
+        <h2 id="titulo-galeria" class="sr-only">Fotos de Café La Cumbre</h2>
+        <div class="galeria-grid" id="galeria-grid">
+          <button class="galeria-item" type="button" data-full="img/galeria-1.svg" data-alt="Taza de café de especialidad servida en la barra" data-caption="Café de especialidad">
+            <img src="img/galeria-1.svg" alt="Taza de café de especialidad servida en la barra" width="600" height="450">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-2.svg" data-alt="Pan de masa madre recién horneado sobre una mesa de madera" data-caption="Pan de masa madre">
+            <img src="img/galeria-2.svg" alt="Pan de masa madre recién horneado sobre una mesa de madera" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-3.svg" data-alt="Croissants de mantequilla apilados en una canasta" data-caption="Croissants de mantequilla">
+            <img src="img/galeria-3.svg" alt="Croissants de mantequilla apilados en una canasta" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-4.svg" data-alt="Pastel de chocolate decorado para un cumpleaños" data-caption="Pastel de chocolate">
+            <img src="img/galeria-4.svg" alt="Pastel de chocolate decorado para un cumpleaños" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-5.svg" data-alt="Taza de latte con dibujo de leche en la superficie" data-caption="Latte art">
+            <img src="img/galeria-5.svg" alt="Taza de latte con dibujo de leche en la superficie" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-6.svg" data-alt="Pan de cardamomo recién horneado con azúcar perlada" data-caption="Pan de cardamomo">
+            <img src="img/galeria-6.svg" alt="Pan de cardamomo recién horneado con azúcar perlada" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-7.svg" data-alt="Porción de cheesecake de maracuyá en un plato" data-caption="Cheesecake de maracuyá">
+            <img src="img/galeria-7.svg" alt="Porción de cheesecake de maracuyá en un plato" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-8.svg" data-alt="Granos de café tostados en un tazón de madera" data-caption="Granos tostados">
+            <img src="img/galeria-8.svg" alt="Granos de café tostados en un tazón de madera" width="600" height="450" loading="lazy">
+          </button>
+          <button class="galeria-item" type="button" data-full="img/galeria-9.svg" data-alt="Rincón con plantas de la cafetería en la zona 1" data-caption="Nuestro espacio">
+            <img src="img/galeria-9.svg" alt="Rincón con plantas de la cafetería en la zona 1" width="600" height="450" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja-cta" aria-labelledby="titulo-cta">
+      <div class="contenedor franja-inner">
+        <div>
+          <h2 id="titulo-cta">Las fotos no huelen a pan</h2>
+          <p>Pasá por la cafetería y comprobá vos mismo. Si venís por la tarde, preguntá por la segunda horneada.</p>
+        </div>
+        <a class="btn btn-claro" href="contacto.html">Cómo llegar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contenedor">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-marca" href="index.html"><span aria-hidden="true">☕</span> Café La Cumbre</a>
+          <p>Café de especialidad, panadería artesanal y pasteles por encargo en el Centro Histórico de la Ciudad de Guatemala.</p>
+          <div class="footer-redes">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Café La Cumbre (demostración)">f</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Café La Cumbre (demostración)">◎</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Café La Cumbre (demostración)">♪</a>
+            <a href="https://wa.me/50200000000?text=Hola%20Caf%C3%A9%20La%20Cumbre." target="_blank" rel="noopener" aria-label="WhatsApp de Café La Cumbre (demostración)">✆</a>
+          </div>
+        </div>
+        <div>
+          <h3>Explorar</h3>
+          <ul class="footer-enlaces">
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="pasteles.html">Pasteles por encargo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visitanos</h3>
+          <ul class="footer-contacto">
+            <li>5a avenida 12-30, zona 1<br>Ciudad de Guatemala</li>
+            <li><a href="tel:+50200000000">+502 0000 0000</a></li>
+            <li><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></li>
+            <li>Lun–Sáb 7:00–19:00<br>Dom 8:00–14:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-mapa">
+        <iframe title="Mapa de ubicación de Café La Cumbre, zona 1, Ciudad de Guatemala" src="https://www.google.com/maps?q=5a%20avenida%2012-30%20zona%201%20Guatemala&output=embed" width="600" height="190" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="footer-legal">
+        <p>© <span class="anio">2026</span> Café La Cumbre. Todos los datos son ficticios.</p>
+        <p class="demo-leyenda">Demo ilustrativo – Paquete Profesional</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-flotante" href="https://wa.me/50200000000?text=Hola%20Caf%C3%A9%20La%20Cumbre%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir a Café La Cumbre por WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 29l6.8-1.8A12.7 12.7 0 1 0 16 3.2Zm0 23a10.2 10.2 0 0 1-5.2-1.4l-.4-.2-4 1 1.1-3.9-.3-.4A10.2 10.2 0 1 1 16 26.2Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6 0-.2 0-.4-.1-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+    <span class="wa-texto">WhatsApp</span>
+  </a>
+
+  <!-- ===== Lightbox accesible ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-titulo" hidden>
+    <div class="lightbox-fondo" data-cerrar></div>
+    <div class="lightbox-contenido">
+      <button class="lightbox-cerrar" type="button" data-cerrar aria-label="Cerrar galería">×</button>
+      <button class="lightbox-flecha" type="button" id="lightbox-anterior" aria-label="Foto anterior">‹</button>
+      <figure>
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-titulo"></figcaption>
+        <p class="lightbox-contador" id="lightbox-contador"></p>
+      </figure>
+      <button class="lightbox-flecha" type="button" id="lightbox-siguiente" aria-label="Foto siguiente">›</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

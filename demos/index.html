@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de demos | Paquetes de sitios web</title>
+  <meta name="description" content="Tres sitios de demostración para comparar los paquetes Básico, Profesional y Premium: páginas, funciones y precios en quetzales.">
+  <meta name="theme-color" content="#1f2a37">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portafolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#paquetes">Saltar a los paquetes</a>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="portafolio-header">
+    <div class="contenedor header-inner">
+      <a class="marca" href="index.html" aria-label="Portafolio de demos, inicio">
+        <span class="marca-icono" aria-hidden="true">✳</span>
+        <span class="marca-texto">
+          <strong>Demos web</strong>
+          <small>Portafolio de paquetes</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegación del portafolio">
+        <a href="#paquetes">Paquetes</a>
+        <a href="#comparar">Comparar</a>
+        <a href="#notas">Notas</a>
+        <a href="https://taller-nodo.pages.dev" target="_blank" rel="noopener">Taller Nodo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== Portada ===== -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="contenedor hero-grid">
+        <div>
+          <p class="eyebrow">Portafolio de demostración</p>
+          <h1 id="titulo-principal">Tres formas de tener<br>presencia en línea</h1>
+          <p class="hero-texto">
+            Tres negocios ficticios guatemaltecos, tres niveles de sitio web.
+            Abre cada demo y compara qué incluye cada paquete antes de elegir.
+          </p>
+          <div class="hero-acciones">
+            <a class="btn btn-primario" href="#paquetes">Ver los tres paquetes</a>
+            <a class="btn btn-contorno" href="#comparar">Comparar funciones</a>
+          </div>
+          <ul class="hero-datos" aria-label="Resumen del portafolio">
+            <li><strong>3</strong><span>demos completas</span></li>
+            <li><strong>1</strong><span>negocio por paquete</span></li>
+            <li><strong>100%</strong><span>datos ficticios</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="ventana ventana--atras">
+            <span>Básico</span>
+            <strong>🌽</strong>
+          </div>
+          <div class="ventana ventana--media">
+            <span>Profesional</span>
+            <strong>☕</strong>
+          </div>
+          <div class="ventana ventana--frente">
+            <span>Premium</span>
+            <strong>🧵</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Paquetes ===== -->
+    <section class="seccion" id="paquetes" aria-labelledby="titulo-paquetes">
+      <div class="contenedor">
+        <div class="section-head">
+          <p class="eyebrow">Los paquetes</p>
+          <h2 id="titulo-paquetes">Elegí según lo que tu negocio necesita</h2>
+          <p class="intro">
+            Cada demo es un sitio real y funcional, no una captura. Los precios están en quetzales
+            y corresponden al paquete de diseño y desarrollo.
+          </p>
+        </div>
+
+        <div class="paquetes-grid">
+          <!-- Básico -->
+          <article class="paquete" aria-labelledby="titulo-basico">
+            <div class="paquete-portada portada--basico" aria-hidden="true">
+              <span class="portada-emoji">🌽</span>
+              <span class="portada-paquete">Paquete Básico</span>
+            </div>
+            <div class="paquete-cuerpo">
+              <p class="paquete-negocio">Tamales Doña Rosa</p>
+              <h3 id="titulo-basico">Presencia esencial, una sola página</h3>
+              <p class="paquete-resumen">
+                Para negocios que necesitan explicar qué hacen, mostrar el menú y recibir pedidos por WhatsApp.
+              </p>
+              <p class="paquete-precio">Q1,500 <span>pago único</span></p>
+              <ul class="lista-incluye">
+                <li>Sitio one-page con 5 secciones</li>
+                <li>Menú con 5 productos y precios</li>
+                <li>Galería básica de 6 fotos</li>
+                <li>Mapa, redes y botón flotante de WhatsApp</li>
+                <li>Certificado SSL al publicar</li>
+              </ul>
+              <a class="btn btn-demo btn-demo--basico" href="01-basico-tamales-dona-rosa/index.html">
+                Ver demo <span aria-hidden="true">→</span>
+              </a>
+              <p class="paquete-nota">1 página · Sin formularios · Sin tienda</p>
+            </div>
+          </article>
+
+          <!-- Profesional -->
+          <article class="paquete paquete--destacado" aria-labelledby="titulo-profesional">
+            <div class="paquete-portada portada--profesional" aria-hidden="true">
+              <span class="portada-emoji">☕</span>
+              <span class="portada-paquete">Paquete Profesional</span>
+            </div>
+            <div class="paquete-cuerpo">
+              <p class="paquete-negocio">Café La Cumbre</p>
+              <h3 id="titulo-profesional">Un sitio completo para un negocio local</h3>
+              <p class="paquete-resumen">
+                Para cafeterías, restaurantes y talleres que necesitan varias páginas, formularios y una galería cuidada.
+              </p>
+              <p class="paquete-precio">Q3,500 <span>pago único</span></p>
+              <ul class="lista-incluye">
+                <li>6 páginas con navegación completa</li>
+                <li>Menú hamburguesa en celular</li>
+                <li>Formularios validados y pedido por WhatsApp</li>
+                <li>Galería con lightbox y teclado</li>
+                <li>SEO básico, sitemap y robots.txt</li>
+              </ul>
+              <a class="btn btn-demo btn-demo--profesional" href="02-profesional-cafe-la-cumbre/index.html">
+                Ver demo <span aria-hidden="true">→</span>
+              </a>
+              <p class="paquete-nota">6 páginas · Formularios · Sin tienda</p>
+            </div>
+          </article>
+
+          <!-- Premium -->
+          <article class="paquete" aria-labelledby="titulo-premium">
+            <div class="paquete-portada portada--premium" aria-hidden="true">
+              <span class="portada-emoji">🧵</span>
+              <span class="portada-paquete">Paquete Premium</span>
+            </div>
+            <div class="paquete-cuerpo">
+              <p class="paquete-negocio">Artesanías Maya</p>
+              <h3 id="titulo-premium">Tienda en línea, bilingüe y con SEO avanzado</h3>
+              <p class="paquete-resumen">
+                Para marcas que venden productos y necesitan catálogo, carrito, checkout simulado y dos idiomas.
+              </p>
+              <p class="paquete-precio">Q7,500 <span>pago único</span></p>
+              <ul class="lista-incluye">
+                <li>12 páginas con blog, FAQ y testimonios</li>
+                <li>Selector Español / English con memoria</li>
+                <li>Tienda de 40 productos con carrito y checkout</li>
+                <li>Galería filtrable con lightbox</li>
+                <li>JSON-LD, sitemap, robots.txt y carga diferida</li>
+              </ul>
+              <a class="btn btn-demo btn-demo--premium" href="03-premium-artesanias-maya/index.html">
+                Ver demo <span aria-hidden="true">→</span>
+              </a>
+              <p class="paquete-nota">12 páginas · Tienda · ES/EN</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Comparación rápida ===== -->
+    <section class="seccion seccion-oscura" id="comparar" aria-labelledby="titulo-comparar">
+      <div class="contenedor">
+        <div class="section-head">
+          <p class="eyebrow">Comparación rápida</p>
+          <h2 id="titulo-comparar">Qué cambia entre un paquete y otro</h2>
+          <p class="intro">
+            Los tres comparten diseño responsive, accesibilidad, botón de WhatsApp y datos ficticios de demostración.
+          </p>
+        </div>
+
+        <p class="tabla-hint">Deslizá la tabla para ver los tres paquetes →</p>
+        <div class="tabla-envoltura">
+          <table class="tabla-comparar">
+            <caption class="sr-only">Comparación de funciones por paquete</caption>
+            <thead>
+              <tr>
+                <th scope="col">Función</th>
+                <th scope="col">Básico</th>
+                <th scope="col">Profesional</th>
+                <th scope="col">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Páginas incluidas</th>
+                <td>1</td>
+                <td>6</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <th scope="row">Precio</th>
+                <td>Q1,500</td>
+                <td>Q3,500</td>
+                <td>Q7,500</td>
+              </tr>
+              <tr>
+                <th scope="row">Galería con lightbox</th>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Formularios validados</th>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Tienda y carrito</th>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Versión en inglés</th>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">SEO avanzado y JSON-LD</th>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="no" aria-label="No incluido">—</span></td>
+                <td><span class="si" aria-label="Incluido">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Notas ===== -->
+    <section class="seccion" id="notas" aria-labelledby="titulo-notas">
+      <div class="contenedor notas-grid">
+        <div>
+          <p class="eyebrow">Antes de mirar</p>
+          <h2 id="titulo-notas">Son demos, y eso también se nota</h2>
+          <p class="intro">
+            Todo lo que ves usa nombres, direcciones, teléfonos e imágenes inventadas. Los formularios
+            y el checkout son simulados: no envían correos ni procesan pagos.
+          </p>
+        </div>
+        <ul class="notas-lista">
+          <li><strong>Sin instalación.</strong> Cada demo abre con doble clic en su <code>index.html</code>.</li>
+          <li><strong>Sin cuentas ni servidores.</strong> El carrito y el idioma se guardan en el navegador.</li>
+          <li><strong>Imágenes propias.</strong> Los placeholders son SVG con degradados y emojis, sin enlaces externos.</li>
+          <li><strong>Datos ficticios.</strong> Teléfono <a href="tel:+50200000000">+502 0000 0000</a> y correo <a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="franja" aria-labelledby="titulo-cta">
+      <div class="contenedor franja-inner">
+        <div>
+          <h2 id="titulo-cta">¿Empezamos por el paquete que más te acerca?</h2>
+          <p>Abre las tres demos, prueba en tu celular y compara con calma. Cada una muestra exactamente lo que incluye.</p>
+        </div>
+        <a class="btn btn-claro" href="#paquetes">Volver a los paquetes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portafolio-footer">
+    <div class="contenedor footer-inner">
+      <p class="footer-marca">✳ Demos web</p>
+      <p>Portafolio de sitios ilustrativos · Guatemala</p>
+      <p class="demo-leyenda">Demos ilustrativas – Paquetes Básico, Profesional y Premium</p>
+      <p class="footer-copy">© <span id="anio">2026</span> · Demos de <a href="https://taller-nodo.pages.dev" target="_blank" rel="noopener">Taller Nodo</a> · Todos los negocios, datos e imágenes son ficticios.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Año actual del pie
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
