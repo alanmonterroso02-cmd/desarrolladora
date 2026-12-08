@@ -13,12 +13,12 @@
 
 const CONFIG = {
   // Nombre del negocio (aparece en el encabezado, el pie y el pedido)
-  negocio: "Nombre del emprendimiento",
+  negocio: "yhadiVC",
 
   // Número de WhatsApp con código de país, solo números.
   // Guatemala = 502. Ejemplo: "50255555555".
   // Mientras esté vacío, el pedido se copia al portapapeles.
-  whatsapp: "",
+  whatsapp: "50257936265",
 
   // Precio de la entrega a domicilio, en quetzales
   costoEntrega: 25,
