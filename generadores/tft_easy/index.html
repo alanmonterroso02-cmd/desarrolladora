@@ -236,13 +236,16 @@
       <p class="muted small">Escribí lo mismo que le mandarías a la placa y mirá cómo cambia la pantalla. Ej: <code>temp:20</code> o <code>msg: hola</code>. Podés mandar varios separados por <code>;</code>. La placa no responde sola: acá abajo solo aparece lo que manda (por ej. los botones táctiles).</p>
       <div class="bridge-row">
         <span id="monBridge" class="bridge off">● Puente UDP: sin conexión</span>
-        <button id="monProbe" class="ghost small" type="button" title="Buscar el puente local (puente_udp.py)">Buscar puente</button>
+        <span class="bridge-actions">
+          <button id="monProbe" class="ghost small" type="button" title="Buscar el puente local (sim.exe)">Buscar puente</button>
+          <a id="monDownload" class="ghost small" href="sim.exe" download title="Descargar el puente UDP para Windows">⬇ Descargar sim.exe</a>
+        </span>
       </div>
       <div class="field">
         <label for="monIp">IP de la placa (para UDP real)</label>
         <input id="monIp" type="text" placeholder="ej: 192.168.1.50  o  tft-easy.local" spellcheck="false" autocomplete="off">
       </div>
-      <p class="muted small" id="monBridgeHint">Sin puente el monitor es un simulador. Para mandar y recibir de la placa real, abrí una consola en la carpeta de la app y ejecutá <code>python puente_udp.py</code>.</p>
+      <p class="muted small" id="monBridgeHint">Sin puente el monitor es un simulador. Para mandar y recibir de la placa real, descargá <code>sim.exe</code> y ejecutalo (dejá la ventana abierta).</p>
       <div class="uart-row">
         <input id="uartInput" type="text" placeholder="temp:20; msg: hola" spellcheck="false" autocomplete="off">
         <button id="uartSend" class="primary small">Enviar</button>

@@ -250,10 +250,14 @@ Sin el puente, el monitor es un **simulador**:
   clic en uno para ponerlo en el campo y editar el valor.
 - **Reiniciar valores** vuelve a los valores iniciales.
 
-### Monitor UDP real (con `puente_udp.py`)
+### Monitor UDP real (con `sim.exe` / `puente_udp.py`)
 
 Un navegador con `file://` no puede abrir sockets UDP, así que la app usa un
-puente local hecho en Python (solo librería estándar):
+puente local (compilado en Python, solo librería estándar). En Windows podés
+descargar y ejecutar **`sim.exe`** directamente desde la web (botón
+**Descargar sim.exe** en el monitor). Dejá la ventana abierta.
+
+Si en cambio tenés el código fuente:
 
 ```powershell
 python puente_udp.py            # deja la ventana abierta

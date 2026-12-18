@@ -898,7 +898,7 @@ function logLine(text, cls) {
 }
 
 /* =====================================================================
-   Puente UDP local (puente_udp.py): monitor real contra la placa
+   Puente UDP local (sim.exe, compilado desde puente_udp.py): monitor real contra la placa
    - POST /enviar  {ip, port, msg}
    - GET  /recibir?desde=SEQ&espera=MS  (long-poll)
    ===================================================================== */
@@ -935,7 +935,7 @@ function setBridgeUI() {
       ? (udp
           ? "Puente activo (UDP " + bridgeUdpPort + "). Escribí la IP de la placa arriba y presioná <b>Enviar</b>: el mensaje va al simulador y también a la placa. La placa no contesta sola: acá abajo solo aparece lo que manda (por ej. los botones táctiles)."
           : "Puente activo, pero el proyecto está en modo <b>UART</b>: cambiá Comunicación a UDP para mandar a la placa por WiFi.")
-      : "Sin puente el monitor es un simulador. Para mandar y recibir de la placa real, abrí una consola en la carpeta de la app y ejecutá <code>python puente_udp.py</code>.";
+      : "Sin puente el monitor es un simulador. Para mandar y recibir de la placa real, descargá <code>sim.exe</code> y ejecutalo (dejá la ventana abierta).";
   }
   if (ui.monIp) {
     ui.monIp.disabled = !bridgeOn || !udp;
@@ -974,7 +974,7 @@ async function probeBridge(manual) {
     if (bridgeOn) logLine("Puente UDP desconectado. El monitor sigue como simulador.", "warn");
     bridgeOn = false;
     setBridgeUI();
-    if (manual) toast("No encontré el puente. Ejecutá: python puente_udp.py en la carpeta de la app.", "warn");
+    if (manual) toast("No encontré el puente. Descargá y ejecutá sim.exe (botón Descargar sim.exe).", "warn");
     return false;
   }
 }
