@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generadores de Taller Nodo: herramientas en línea para diseñar y generar proyectos electrónicos y de software.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="Taller Nodo">
+  <meta property="og:title" content="Generadores | Taller Nodo">
+  <meta property="og:description" content="Herramientas en línea de Taller Nodo para diseñar y generar proyectos electrónicos y de software.">
+
+  <title>Generadores | Taller Nodo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #0b0f1a;
+      --tarjeta: #121a2b;
+      --borde: #1f2c45;
+      --texto: #e8eefc;
+      --suave: #9db0d0;
+      --acento: #3b82f6;
+      --acento-claro: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #14213b 0%, var(--fondo) 55%);
+      color: var(--texto);
+      padding: 48px 20px 64px;
+    }
+
+    .contenedor {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: var(--suave);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .volver:hover { color: var(--acento-claro); }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    header p {
+      margin: 0 0 36px;
+      max-width: 640px;
+      color: var(--suave);
+      line-height: 1.65;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      background: linear-gradient(160deg, var(--tarjeta), #0d1525);
+      color: var(--texto);
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-3px);
+      border-color: var(--acento);
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.18);
+    }
+
+    .tarjeta .icono {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .tarjeta h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .tarjeta p {
+      margin: 0;
+      color: var(--suave);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .tarjeta .abrir {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--acento-claro);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="contenedor">
+
+    <a class="volver" href="../index.html">&larr; Volver a Taller Nodo</a>
+
+    <header>
+      <h1>Generadores</h1>
+      <p>
+        Herramientas en línea de Taller Nodo para diseñar y generar
+        proyectos electrónicos y de software. Todo corre en tu navegador.
+      </p>
+    </header>
+
+    <div class="rejilla">
+
+      <a class="tarjeta" href="tft_easy/">
+        <div class="icono" aria-hidden="true">&#128250;</div>
+        <h2>TFT Easy</h2>
+        <p>
+          Diseñá interfaces para pantallas TFT (ESP32) de forma visual y
+          descargá un proyecto PlatformIO listo para compilar, con control
+          por UDP (WiFi) o UART.
+        </p>
+        <span class="abrir">Abrir TFT Easy &rarr;</span>
+      </a>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

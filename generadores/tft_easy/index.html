@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFT Easy — Diseñador de interfaces UDP/UART para pantallas TFT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">▦</span>
+    <div>
+      <h1>TFT Easy</h1>
+      <p>Diseñá interfaces para pantallas TFT y controlalas por UDP (WiFi) o UART · ESP32</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btnNew" class="ghost" title="Empezar un diseño nuevo">＋ Nuevo</button>
+    <button id="btnOpen" class="ghost" title="Abrir un diseño guardado (.json)">📂 Abrir</button>
+    <input type="file" id="fileOpen" accept=".json,application/json" hidden>
+    <button id="btnSave" class="ghost" title="Guardar el diseño como archivo .json">💾 Guardar .json</button>
+    <button id="btnCpp" class="ghost" title="Descargar solo el main.cpp">main.cpp</button>
+    <button id="btnZip" class="primary" title="Generar el proyecto PlatformIO completo">⬇ Descargar proyecto (.zip)</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ================= COLUMNA IZQUIERDA ================= -->
+  <aside class="col">
+    <section class="card">
+      <h2>Pantalla y placa</h2>
+      <div class="field">
+        <label for="selBoard">Placa</label>
+        <select id="selBoard"></select>
+      </div>
+      <div class="field hidden" id="boardOtherWrap">
+        <label for="boardOther">Board de PlatformIO</label>
+        <input id="boardOther" type="text" placeholder="ej: esp32-s3-devkitc-1" spellcheck="false">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="selDriver">Pantalla</label>
+          <select id="selDriver"></select>
+        </div>
+        <div class="field">
+          <label for="selRotation">Orientación</label>
+          <select id="selRotation">
+            <option value="0">0 · Vertical</option>
+            <option value="1">1 · Horizontal</option>
+            <option value="2">2 · Vertical invertida</option>
+            <option value="3">3 · Horizontal invertida</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inpBg">Color de fondo</label>
+        <div class="color-row">
+          <input id="inpBg" type="color">
+          <input id="inpBgHex" type="text" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <details id="pinsDetails">
+        <summary>Pines SPI <span id="pinsSummary" class="muted"></span></summary>
+        <div class="grid3">
+          <div class="field"><label for="pinMosi">MOSI</label><input id="pinMosi" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="pinSclk">SCLK</label><input id="pinSclk" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="pinCs">CS</label><input id="pinCs" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="pinDc">DC</label><input id="pinDc" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="pinRst">RST</label><input id="pinRst" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="pinBl">BL</label><input id="pinBl" type="number" min="-1" max="48"></div>
+        </div>
+      </details>
+      <label class="check"><input type="checkbox" id="chkTouch"> Pantalla táctil (XPT2046)</label>
+      <p class="muted small">Destildá esta opción para una placa <b>sin táctil</b> (o si no querés usar el XPT2046): no se genera código de touch y los botones quedan solo como indicadores. Con touch también se puede tocar el botón <b>Estado WiFi</b> para mostrar u ocultar la IP.</p>
+      <div id="touchWrap" class="touch-wrap hidden">
+        <p class="muted small">Pines del touch. Dejá <code>-1</code> en IRQ si la placa no lo tiene conectado: se lee por polling. Los botones táctiles y el botón Estado WiFi usan estos pines (en las CYD vienen cargados).</p>
+        <div class="grid3">
+          <div class="field"><label for="touchIrq">IRQ</label><input id="touchIrq" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="touchMosi">MOSI</label><input id="touchMosi" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="touchMiso">MISO</label><input id="touchMiso" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="touchClk">CLK</label><input id="touchClk" type="number" min="-1" max="48"></div>
+          <div class="field"><label for="touchCs">CS</label><input id="touchCs" type="number" min="-1" max="48"></div>
+        </div>
+        <details>
+          <summary>Calibración <span class="muted">(valores crudos)</span></summary>
+          <div class="grid2">
+            <div class="field"><label for="touchXMin">X mínimo</label><input id="touchXMin" type="number" min="0" max="4095"></div>
+            <div class="field"><label for="touchXMax">X máximo</label><input id="touchXMax" type="number" min="0" max="4095"></div>
+            <div class="field"><label for="touchYMin">Y mínimo</label><input id="touchYMin" type="number" min="0" max="4095"></div>
+            <div class="field"><label for="touchYMax">Y máximo</label><input id="touchYMax" type="number" min="0" max="4095"></div>
+          </div>
+          <p class="muted small">Si el toque cae corrido, ajustá estos valores (o usá el <code>TouchCalibrate</code> de TFT_eSPI y copiá los números).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Comunicación</h2>
+      <div class="field">
+        <label for="selLink">Cómo le mandás los mensajes</label>
+        <select id="selLink">
+          <option value="udp">UDP · por WiFi</option>
+          <option value="uart">UART · cable serie</option>
+        </select>
+      </div>
+      <div id="linkUdpWrap">
+        <div class="field">
+          <label for="linkSsid">Red WiFi (SSID)</label>
+          <input id="linkSsid" type="text" placeholder="nombre de tu WiFi" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="linkPass">Contraseña</label>
+          <input id="linkPass" type="text" placeholder="contraseña del WiFi" spellcheck="false" autocomplete="off">
+        </div>
+        <label class="check"><input type="checkbox" id="linkOta"> Actualización OTA por WiFi (ArduinoOTA)</label>
+        <div class="field">
+          <label for="linkOtaPass">Contraseña OTA (opcional)</label>
+          <input id="linkOtaPass" type="text" placeholder="vacía = sin contraseña" spellcheck="false" autocomplete="off">
+        </div>
+        <p class="muted small" id="linkOtaHint">Con OTA activado, después del primer flasheo por USB podés subir cambios por WiFi: <code>pio run -t upload --upload-port IP</code>. La placa muestra el estado en la línea de arriba de la pantalla.</p>
+        <label class="check"><input type="checkbox" id="linkAp"> La placa crea su propia red (sin router)</label>
+        <p class="muted small" id="linkApHint" style="display:none">Como red propia la contraseña debe tener 8 o más caracteres (o dejala vacía para una red abierta). La IP de la placa será <code>192.168.4.1</code>.</p>
+        <div class="grid2">
+          <div class="field">
+            <label for="linkPort">Puerto UDP</label>
+            <input id="linkPort" type="number" min="1" max="65535">
+          </div>
+          <div class="field">
+            <label for="linkHost">Nombre en la red</label>
+            <input id="linkHost" type="text" placeholder="tft-easy" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="linkDestIp">Destino de botones (IP)</label>
+            <input id="linkDestIp" type="text" placeholder="255.255.255.255" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="linkDestPort">Puerto destino</label>
+            <input id="linkDestPort" type="number" min="1" max="65535" placeholder="4210">
+          </div>
+        </div>
+        <p class="muted small">Cuando tocás un <b>Botón / Estado</b> en la pantalla táctil (CYD), la placa manda <code>variable:valor</code> por UDP a este destino. Si al botón le configurás <i>Al tocar, abrir ventana</i>, en cambio cambia de ventana y no manda nada. Por defecto <code>255.255.255.255</code> (toda la red) en el mismo puerto: así lo recibe la PC aunque nunca le hayas escrito antes. Si le escribiste desde la app o <code>enviar_udp.py</code>, manda a esa PC. La placa no contesta automáticamente al recibir datos ni manda estado cada tanto.</p>
+        <p class="muted small">La red tiene que ser de 2.4 GHz. La placa imprime su IP por el monitor serie al conectarse.</p>
+      </div>
+      <p class="muted small hidden" id="linkUartHint">UART: 115200 baudios, un mensaje por línea. Los ajustes UDP de arriba quedan guardados y se usan al volver a UDP.</p>
+    </section>
+
+    <section class="card">
+      <h2>Ventanas</h2>
+      <p class="muted small">Cada ventana es una pantalla completa. Diseñá una, creá otra y poné un <b>Botón / Estado</b> con <i>Al tocar, abrir ventana</i> para pasar de una a otra.</p>
+      <div class="field">
+        <label for="selWin">Ventana que estás editando</label>
+        <select id="selWin"></select>
+      </div>
+      <div class="field">
+        <label for="winName">Nombre de la ventana</label>
+        <input id="winName" type="text" maxlength="24" placeholder="ej: Inicio" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="win-btns">
+        <button id="btnWinAdd" class="primary small" type="button" title="Crear una ventana nueva vacía">＋ Nueva</button>
+        <button id="btnWinDup" class="ghost small" type="button" title="Duplicar la ventana actual con sus componentes">⧉ Duplicar</button>
+        <button id="btnWinDel" class="ghost small danger" type="button" title="Eliminar la ventana actual y sus componentes">🗑 Eliminar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Componentes</h2>
+      <p class="muted small">Hacé clic para agregar a la ventana actual. Arrastralos para moverlos y usá el cuadradito de la esquina para cambiar el tamaño.</p>
+      <div class="palette" id="palette"></div>
+    </section>
+
+    <section class="card">
+      <h2>Variables</h2>
+      <p class="muted small">Cada variable se actualiza cuando llega <code>nombre:valor</code> por <span class="linkName">UDP</span>.</p>
+      <div id="varsList" class="vars-list"></div>
+      <div class="add-var">
+        <input id="newVarName" type="text" placeholder="nombre (ej: temp)" spellcheck="false" autocomplete="off">
+        <div class="add-var-row">
+          <select id="newVarType">
+            <option value="number">Número</option>
+            <option value="text">Texto</option>
+          </select>
+          <input id="newVarDef" type="text" placeholder="valor inicial" spellcheck="false">
+          <button id="btnAddVar" class="primary small" title="Agregar variable">＋</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ================= COLUMNA CENTRAL ================= -->
+  <section class="center">
+    <div class="toolbar">
+      <div class="tool-group">
+        <label for="selZoom">Zoom</label>
+        <select id="selZoom">
+          <option value="auto">Auto</option>
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+          <option value="4">4×</option>
+          <option value="5">5×</option>
+          <option value="6">6×</option>
+        </select>
+        <label class="check"><input type="checkbox" id="chkGrid"> Grilla</label>
+        <label class="check"><input type="checkbox" id="chkSnap" checked> Imán</label>
+      </div>
+      <div class="tool-group">
+        <button id="btnDup" class="small" title="Duplicar (Ctrl+D)">⧉ Duplicar</button>
+        <button id="btnBack" class="small" title="Enviar al fondo">⬇ Fondo</button>
+        <button id="btnFront" class="small" title="Traer al frente">⬆ Frente</button>
+        <button id="btnDel" class="small danger" title="Eliminar (Supr)">🗑 Eliminar</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="128" height="160"></canvas>
+    </div>
+    <div class="statusbar">
+      <span id="sizeInfo"></span>
+      <span id="selInfo"></span>
+    </div>
+  </section>
+
+  <!-- ================= COLUMNA DERECHA ================= -->
+  <aside class="col">
+    <section class="card">
+      <h2>Propiedades</h2>
+      <div id="props" class="props"></div>
+    </section>
+
+    <section class="card">
+      <h2>Monitor <span class="linkName">UDP</span> <span class="tag" id="monTag">simulador</span></h2>
+      <p class="muted small">Escribí lo mismo que le mandarías a la placa y mirá cómo cambia la pantalla. Ej: <code>temp:20</code> o <code>msg: hola</code>. Podés mandar varios separados por <code>;</code>. La placa no responde sola: acá abajo solo aparece lo que manda (por ej. los botones táctiles).</p>
+      <div class="bridge-row">
+        <span id="monBridge" class="bridge off">● Puente UDP: sin conexión</span>
+        <button id="monProbe" class="ghost small" type="button" title="Buscar el puente local (puente_udp.py)">Buscar puente</button>
+      </div>
+      <div class="field">
+        <label for="monIp">IP de la placa (para UDP real)</label>
+        <input id="monIp" type="text" placeholder="ej: 192.168.1.50  o  tft-easy.local" spellcheck="false" autocomplete="off">
+      </div>
+      <p class="muted small" id="monBridgeHint">Sin puente el monitor es un simulador. Para mandar y recibir de la placa real, abrí una consola en la carpeta de la app y ejecutá <code>python puente_udp.py</code>.</p>
+      <div class="uart-row">
+        <input id="uartInput" type="text" placeholder="temp:20; msg: hola" spellcheck="false" autocomplete="off">
+        <button id="uartSend" class="primary small">Enviar</button>
+      </div>
+      <div id="simChips" class="sim-chips"></div>
+      <div id="uartLog" class="log" aria-live="polite"></div>
+      <button id="btnResetSim" class="ghost small">↺ Reiniciar valores</button>
+    </section>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="gen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
