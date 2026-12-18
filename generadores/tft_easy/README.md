@@ -255,7 +255,10 @@ Sin el puente, el monitor es un **simulador**:
 Un navegador con `file://` no puede abrir sockets UDP, así que la app usa un
 puente local (compilado en Python, solo librería estándar). En Windows podés
 descargar y ejecutar **`sim.exe`** directamente desde la web (botón
-**Descargar sim.exe** en el monitor). Dejá la ventana abierta.
+**Descargar sim.exe** en el monitor). Al abrirlo aparece una ventana pequeña
+con el logo de Taller Nodo; dejala abierta. Si cerrás esa ventana, el puente
+se detiene. Si volvés a ejecutar `sim.exe` mientras ya está abierto, se trae
+al frente la ventana que ya está corriendo (no abre un proceso duplicado).
 
 Si en cambio tenés el código fuente:
 

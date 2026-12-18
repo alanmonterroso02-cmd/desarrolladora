@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Puente UDP local para TFT Easy.
+"""Puente UDP local para TFT Easy (Taller Nodo).
 
 La app TFT Easy se abre con file:// y un navegador no puede abrir sockets UDP.
 Este script (solo Python 3 estandar, sin dependencias) escucha en un puerto UDP
@@ -9,20 +9,45 @@ y expone un HTTP local para que la app pueda:
   - enviar datagramas a la placa ESP32  ->  POST http://127.0.0.1:8765/enviar
   - recibir lo que manda la placa        ->  GET  http://127.0.0.1:8765/recibir
 
-Uso:
-    python puente_udp.py
-    python puente_udp.py --http-port 8765 --udp-port 4210
+Uso normal (sim.exe): abre una ventana pequena con el logo de Taller Nodo.
+Cerrar la ventana termina el proceso. Si se vuelve a abrir mientras sigue
+activo, se muestra la ventana que ya esta corriendo.
 
-Dejar esta ventana abierta mientras se usa el "Monitor UDP real" de la app.
+Uso por consola:
+    python puente_udp.py --headless
+    python puente_udp.py --headless --http-port 8765 --udp-port 4210
 """
 import argparse
+import io
 import json
+import os
 import socket
 import sys
 import threading
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
+
+
+def ruta_recurso(nombre):
+    """Busca un archivo junto al script o dentro del .exe de PyInstaller."""
+    base = getattr(sys, "_MEIPASS", None)
+    if base:
+        return os.path.join(base, nombre)
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), nombre)
+
+
+def ruta_logo():
+    candidatos = [
+        ruta_recurso("logo.png"),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png"),
+        os.path.join(os.path.expanduser("~"), "Pictures", "logo.png"),
+    ]
+    for c in candidatos:
+        if c and os.path.exists(c):
+            return c
+    return ""
 
 
 class Estado:
@@ -70,6 +95,15 @@ class Estado:
         self.sock.sendto(datos, (ip, puerto))
         return len(datos)
 
+    def cerrar(self):
+        sock = self.sock
+        self.sock = None
+        if sock is not None:
+            try:
+                sock.close()
+            except OSError:
+                pass
+
 
 def hilo_udp(estado):
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -79,6 +113,10 @@ def hilo_udp(estado):
     except OSError as e:
         estado.error = "No se pudo abrir UDP %d: %s" % (estado.udp_port, e)
         print("[ERROR] " + estado.error)
+        try:
+            sock.close()
+        except OSError:
+            pass
         return
     sock.settimeout(0.5)
     estado.sock = sock
@@ -100,6 +138,7 @@ def hilo_udp(estado):
 class Handler(BaseHTTPRequestHandler):
     server_version = "TFTEasyPuente/1.0"
     estado = None
+    mostrar_cb = None
 
     def log_message(self, fmt, *args):
         pass  # no ensuciar la consola con cada polling
@@ -136,6 +175,15 @@ class Handler(BaseHTTPRequestHandler):
                 "seq": self.estado.seq,
                 "error": self.estado.error,
             })
+            return
+        if u.path == "/mostrar":
+            cb = Handler.mostrar_cb
+            if cb is not None:
+                try:
+                    cb()
+                except Exception:
+                    pass
+            self._json(200, {"ok": True, "mostrado": cb is not None})
             return
         if u.path == "/recibir":
             q = parse_qs(u.query)
@@ -196,12 +244,149 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, {"ok": True, "enviado": enviados, "destino": "%s:%d" % (ip, puerto)})
 
 
+def _url_base(bind, http_port):
+    host = "127.0.0.1" if bind in ("0.0.0.0", "::", "") else bind
+    return "http://%s:%d" % (host, http_port)
+
+
+def puente_activo(bind, http_port):
+    """True si ya hay otro sim.exe/puente respondiendo en el HTTP local."""
+    try:
+        with urllib.request.urlopen(_url_base(bind, http_port) + "/estado", timeout=1.2) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        return bool(data.get("ok")) and data.get("app") == "tft_easy_puente"
+    except Exception:
+        return False
+
+
+def pedir_mostrar(bind, http_port):
+    """Pide a la instancia activa que muestre su ventana."""
+    try:
+        with urllib.request.urlopen(_url_base(bind, http_port) + "/mostrar", timeout=1.5) as r:
+            r.read()
+    except Exception:
+        pass
+
+
+def ejecutar_gui(srv, estado, args):
+    """Ventana pequena con el logo de Taller Nodo. Al cerrarla termina todo."""
+    import tkinter as tk
+
+    root = tk.Tk()
+    root.title("TFT Easy - Puente UDP")
+    root.configure(bg="#0b0f1a")
+    root.geometry("360x470")
+    root.minsize(320, 430)
+
+    # Icono de la ventana
+    logo_img = None
+    logo_path = ruta_logo()
+    if logo_path:
+        try:
+            original = tk.PhotoImage(file=logo_path)
+            try:
+                root.iconphoto(True, original.subsample(8, 8))
+            except Exception:
+                pass
+            # 640 px -> ~200 px con subsample 3 (o 213 px)
+            logo_img = original.subsample(3, 3)
+        except Exception:
+            try:
+                logo_img = tk.PhotoImage(file=logo_path)
+            except Exception:
+                logo_img = None
+
+    marco = tk.Frame(root, bg="#0b0f1a", padx=20, pady=16)
+    marco.pack(fill="both", expand=True)
+
+    if logo_img is not None:
+        lbl_logo = tk.Label(marco, image=logo_img, bg="#0b0f1a")
+        lbl_logo.image = logo_img
+        lbl_logo.pack(pady=(4, 10))
+
+    tk.Label(marco, text="Taller Nodo", font=("Segoe UI", 15, "bold"),
+             fg="#e8eefc", bg="#0b0f1a").pack()
+    tk.Label(marco, text="TFT Easy - Puente UDP", font=("Segoe UI", 10),
+             fg="#9db0d0", bg="#0b0f1a").pack(pady=(2, 14))
+
+    if estado.error:
+        estado_txt = "UDP con aviso"
+        estado_fg = "#f59e0b"
+        detalle = estado.error
+    else:
+        estado_txt = "\u25cf Puente UDP activo"
+        estado_fg = "#22c55e"
+        detalle = "HTTP %s  -  UDP %d" % (_url_base(args.bind, args.http_port), estado.udp_port)
+
+    tk.Label(marco, text=estado_txt, font=("Segoe UI", 11, "bold"),
+             fg=estado_fg, bg="#0b0f1a").pack()
+    tk.Label(marco, text=detalle, font=("Consolas", 9),
+             fg="#cbd5e1", bg="#0b0f1a", wraplength=300, justify="center").pack(pady=(4, 12))
+
+    tk.Label(marco,
+             text="Dej\u00e1 esta ventana abierta mientras us\u00e1s el monitor de TFT Easy.\nAl cerrarla se detiene el puente.",
+             font=("Segoe UI", 9), fg="#9db0d0", bg="#0b0f1a", justify="center").pack()
+    tk.Label(marco, text="Si ya est\u00e1 abierto, volver a ejecutar sim.exe muestra esta ventana.",
+             font=("Segoe UI", 8), fg="#64748b", bg="#0b0f1a", wraplength=300, justify="center").pack(pady=(8, 0))
+
+    cerrando = {"v": False}
+
+    def mostrar_ventana():
+        try:
+            root.deiconify()
+            root.state("normal")
+            root.lift()
+            root.attributes("-topmost", True)
+            root.after(350, lambda: root.attributes("-topmost", False))
+            root.focus_force()
+        except Exception:
+            pass
+
+    Handler.mostrar_cb = lambda: root.after(0, mostrar_ventana)
+
+    def cerrar():
+        if cerrando["v"]:
+            return
+        cerrando["v"] = True
+        try:
+            threading.Thread(target=srv.shutdown, daemon=True).start()
+        except Exception:
+            pass
+        try:
+            estado.cerrar()
+        except Exception:
+            pass
+        try:
+            root.destroy()
+        except Exception:
+            pass
+        # Garantiza que el proceso termine aunque queden hilos del servidor
+        os._exit(0)
+
+    root.protocol("WM_DELETE_WINDOW", cerrar)
+    root.after(50, mostrar_ventana)
+    root.mainloop()
+    os._exit(0)
+
+
 def main():
+    # En modo ventana (sin consola) stdout/stderr pueden ser None.
+    if sys.stdout is None:
+        sys.stdout = io.StringIO()
+    if sys.stderr is None:
+        sys.stderr = io.StringIO()
+
     ap = argparse.ArgumentParser(description="Puente UDP local para TFT Easy")
     ap.add_argument("--http-port", type=int, default=8765, help="puerto HTTP local (defecto 8765)")
     ap.add_argument("--udp-port", type=int, default=4210, help="puerto UDP donde escucha el puente (defecto 4210)")
     ap.add_argument("--bind", default="127.0.0.1", help="interfaz HTTP (defecto 127.0.0.1)")
+    ap.add_argument("--headless", action="store_true", help="sin ventana (modo consola clasico)")
     args = ap.parse_args()
+
+    # Si ya hay una instancia activa, solo mostrar su ventana y salir.
+    if not args.headless and puente_activo(args.bind, args.http_port):
+        pedir_mostrar(args.bind, args.http_port)
+        return 0
 
     estado = Estado(udp_port=args.udp_port)
     t = threading.Thread(target=hilo_udp, args=(estado,), daemon=True)
@@ -209,23 +394,48 @@ def main():
     time.sleep(0.3)
     if estado.error:
         print("[AVISO] El HTTP igual arranca, pero sin UDP no se puede enviar. " + estado.error)
+
     Handler.estado = estado
     try:
         srv = ThreadingHTTPServer((args.bind, args.http_port), Handler)
     except OSError as e:
+        # Puede haber otra instancia arrancando al mismo tiempo
+        if not args.headless and puente_activo(args.bind, args.http_port):
+            pedir_mostrar(args.bind, args.http_port)
+            return 0
         print("[ERROR] No se pudo abrir el HTTP %s:%d: %s" % (args.bind, args.http_port, e))
-        print("Probablemente ya hay otro puente abierto. Cerralo o usa --http-port 8766.")
+        print("Probablemente ya hay otro puente abierto.")
         return 1
-    print("[HTTP] http://%s:%d  (deja esta ventana abierta)" % (args.bind, args.http_port))
+
+    print("[HTTP] %s  (deja esta ventana abierta)" % _url_base(args.bind, args.http_port))
     print("En la app: Monitor UDP -> escribir la IP de la placa -> Enviar.")
-    print("Ctrl+C para salir.")
+
+    if args.headless:
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            print("\nCerrando puente...")
+        finally:
+            srv.server_close()
+            estado.cerrar()
+        return 0
+
+    hilo_http = threading.Thread(target=srv.serve_forever, daemon=True)
+    hilo_http.start()
     try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nCerrando puente...")
-    finally:
-        srv.server_close()
-    return 0
+        ejecu = ejecutar_gui
+        return ejecu(srv, estado, args)
+    except Exception as e:
+        # Si tkinter falla, seguir como consola para no dejar la app sin puente
+        print("[AVISO] No se pudo abrir la ventana: %s" % e)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            srv.server_close()
+            estado.cerrar()
+        return 0
 
 
 if __name__ == "__main__":
