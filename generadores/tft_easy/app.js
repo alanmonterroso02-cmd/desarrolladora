@@ -1336,6 +1336,7 @@ function downloadZip() {
   const files = [
     { name: "platformio.ini", data: tfeBuildPioIni(design) },
     { name: "src/main.cpp", data: tfeBuildMainCpp(design) },
+    ...tfeBuildTftEasyFiles(design),
     { name: "README.md", data: tfeBuildReadme(design) },
     design.link.mode === "udp"
       ? { name: "enviar_udp.py", data: tfeBuildEnviarUdpPy(design) }

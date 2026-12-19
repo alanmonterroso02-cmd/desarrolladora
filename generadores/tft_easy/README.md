@@ -21,7 +21,7 @@ Doble clic en `index.html` o en `abrir_app.bat`.
 tft_easy/
 ├── index.html      # la app (interfaz)
 ├── styles.css      # estilos
-├── gen.js          # generadores: main.cpp, platformio.ini, README, enviar_udp.py / enviar_uart.py, ZIP
+├── gen.js          # generadores: main.cpp, libreria lib/tft_easy/*, platformio.ini, README, enviar_udp.py / enviar_uart.py, ZIP
 ├── app.js          # diseñador visual + monitor UART/UDP
 ├── puente_udp.py   # puente local opcional para hablar por UDP con la placa real
 ├── abrir_app.bat   # abre la app con doble clic
@@ -53,7 +53,8 @@ tft_easy/
    pio device monitor -b 115200
    ```
 
-   El `.zip` incluye `platformio.ini`, `src/main.cpp`, `README.md` y
+   El `.zip` incluye `platformio.ini`, `src/main.cpp`, `lib/tft_easy/` (la
+   librería dividida en módulos), `README.md` y
    `enviar_udp.py` (o `enviar_uart.py` si elegiste UART) para mandar valores desde la PC.
 
 El diseño se guarda solo en el navegador (localStorage). Usá **Guardar .json**
@@ -147,7 +148,7 @@ En *Pantalla y placa* está la casilla **Pantalla táctil (XPT2046)**, con sus
 pines y la calibración:
 
 - En las **CYD** viene activada con los pines de la placa: IRQ 36, MOSI 32,
-  MISO 39, CLK 25, CS 33. Si la desactivás, el `main.cpp` no incluye la librería
+  MISO 39, CLK 25, CS 33. Si la desactivás, el código generado no incluye la librería
   ni el código de touch (los botones quedan solo como indicadores).
 - En **otras placas** podés activarla y escribir los pines del módulo XPT2046.
 - Para una placa **sin táctil** (o si no querés usar el XPT2046) dejá la casilla
@@ -193,7 +194,7 @@ Es el modo por defecto. El mensaje es el mismo texto que por UART (`temp:20`,
   `192.168.4.255`). `python enviar_udp.py --escuchar` o el monitor UDP de la app
   los muestran.
 - UDP no confirma la entrega: si importa que llegue, reenviá el valor cada tanto.
-- El SSID y la contraseña quedan escritos en el `main.cpp` generado.
+- El SSID y la contraseña quedan escritos en `lib/tft_easy/tfe_config.h`.
 - Los ajustes UDP (SSID, contraseña, OTA, red propia, puerto y nombre) están
   **siempre visibles** en *Comunicación*, para cualquier placa y pantalla, aunque
   el modo elegido sea UART; se guardan en el diseño y se usan al volver a UDP.
@@ -295,15 +296,42 @@ Notas:
 
 ## Salida generada
 
-`tfeBuildMainCpp()` genera un `main.cpp` legible con:
+`tfeBuildTftEasyFiles()` genera la librería dentro de `lib/tft_easy/`, dividida
+en módulos para que sea fácil de leer:
 
-- variables globales tipadas (`float temp = 24.5f;`, `String msg = "hola";`),
-- una función de dibujo por componente (`tfe_w1()`, `tfe_w2()`, …),
-- `tfe_texto()` para texto con fuente clásica 6×8 escalada y recorte automático,
-- `tfe_aplicar()` que asigna la variable y redibuja sus componentes,
-- `tfe_procesar()` / `tfe_leer_uart()` para parsear `nombre:valor` y `;`,
-- `setup()` con `tft.init()`, `setRotation()`, dibujo completo y aviso
-  `TFT_EASY_LISTO`.
+- `tft_easy.h` / `tft_easy.cpp`: cabecera pública, objeto global `tft`, clase
+  `TftEasy` y su instancia global `tft_easy` con `init()` (setup) y `update()`
+  (loop).
+- `tfe_config.h`: pantalla, colores, pines y ajustes (WiFi/UDP, OTA, touch,
+  notificación WiFi).
+- `tfe_util.h/.cpp`: `tfe_limpiar()`, `tfe_activo()` y `tfe_texto()` (fuente
+  6×8 escalada con recorte automático).
+- `tfe_variables.h/.cpp`: variables globales tipadas (`float temp = 24.5f;`,
+  `String msg = "hola";`) y `tfe_aplicar()` que redibuja sus componentes.
+- `tfe_componentes.h/.cpp`: una función de dibujo por componente
+  (`tfe_w1()`, `tfe_w2()`, …).
+- `tfe_ventanas.h/.cpp`: ventana activa, `tfe_dibujar_todo()` y
+  `tfe_mostrar_ventana()`.
+- `tfe_protocolo.h/.cpp`: `tfe_procesar()` que parsea `nombre:valor` y `;`.
+- `tfe_comunicacion.h/.cpp`: UART (`tfe_leer_uart()`) o UDP por WiFi
+  (`tfe_leer_udp()`, mDNS, OTA y `tfe_enviar()`).
+- `tfe_wifi.h/.cpp` (si hay Estado WiFi en modo UDP): estado de la red y
+  notificación.
+- `tfe_touch.h/.cpp` (si hay touch): lectura del XPT2046 con filtro antiruido.
+
+`tfeBuildMainCpp()` genera un `src/main.cpp` minimo:
+
+```cpp
+#include "tft_easy.h"
+
+void setup() {
+  tft_easy.init();
+}
+
+void loop() {
+  tft_easy.update();
+}
+```
 
 `platformio.ini` usa `bodmer/TFT_eSPI`, `-DUSER_SETUP_LOADED=1`, los pines y el
 driver elegidos (ST7735, ST7789, ILI9341, ILI9488, GC9A01). Para S2/S3 agrega
